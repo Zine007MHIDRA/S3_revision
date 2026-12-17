@@ -9,7 +9,8 @@ import { lessons as osLessons } from './os/lessons'
 import { questions as osQuestions } from './os/questions'
 import { lessons as umlLessons } from './uml/lessons'
 import { questions as umlQuestions } from './uml/questions'
-import { lessons as sdcLessons, questions as sdcQuestions } from './sdc/content'
+import { lessons as sdcLessons } from './sdc/lessons'
+import { questions as sdcQuestions } from './sdc/questions'
 
 const EXAM = { minutes: 90, count: 12 }
 
@@ -83,7 +84,7 @@ export const modules: ModuleDef[] = [
     outOfScope: ['Code des graphes (retiré par le prof)'],
     lessons: sdcLessons,
     questions: sdcQuestions,
-    exam: EXAM,
+    exam: { minutes: 90, count: 20 },
   },
   {
     id: 'progc',
