@@ -1,6 +1,10 @@
 import type { ModuleDef } from '../types'
-import { lessons as analyseLessons } from './analyse/lessons'
-import { questions as analyseQuestions } from './analyse/questions'
+import { lessons as analyseDlLessons } from './analyse/lessons'
+import { lessonsCours as analyseCoursLessons } from './analyse/lessons-cours'
+import { questions as analyseDlQuestions } from './analyse/questions'
+import { questionsCours as analyseCoursQuestions } from './analyse/questions-cours'
+import { lessons as algLessons } from './algebre/lessons'
+import { questions as algQuestions } from './algebre/questions'
 import { lessons as osLessons } from './os/lessons'
 import { questions as osQuestions } from './os/questions'
 import { lessons as umlLessons } from './uml/lessons'
@@ -10,8 +14,8 @@ import { lessons as sdcLessons, questions as sdcQuestions } from './sdc/content'
 const EXAM = { minutes: 90, count: 12 }
 
 /**
- * Wave 0 ships Analyse (first full module) and small demos of OS and SD en C
- * so every question type is testable. The other modules appear as "bientôt".
+ * Wave 1 is complete (OS, UML, Algèbre 1, Analyse 1). SD en C is still a small
+ * demo; Web 2, Prog C, RO and Proba appear as "bientôt".
  */
 export const modules: ModuleDef[] = [
   {
@@ -43,9 +47,9 @@ export const modules: ModuleDef[] = [
     examAt: '2026-12-28T14:00',
     wave: 1,
     color: '#f43f5e',
-    lessons: [],
-    questions: [],
-    exam: EXAM,
+    lessons: algLessons,
+    questions: algQuestions,
+    exam: { minutes: 90, count: 16 },
   },
   {
     id: 'analyse',
@@ -54,9 +58,9 @@ export const modules: ModuleDef[] = [
     examAt: '2026-12-28T15:45',
     wave: 1,
     color: '#f59e0b',
-    lessons: analyseLessons,
-    questions: analyseQuestions,
-    exam: { minutes: 90, count: 14 },
+    lessons: [...analyseCoursLessons, ...analyseDlLessons],
+    questions: [...analyseCoursQuestions, ...analyseDlQuestions],
+    exam: { minutes: 90, count: 18 },
   },
   {
     id: 'web2',
