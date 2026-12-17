@@ -9,14 +9,18 @@ import { lessons as osLessons } from './os/lessons'
 import { questions as osQuestions } from './os/questions'
 import { lessons as umlLessons } from './uml/lessons'
 import { questions as umlQuestions } from './uml/questions'
+import { lessons as pcLessons } from './progc/lessons'
+import { questions as pcQuestions } from './progc/questions'
+import { lessons as web2Lessons } from './web2/lessons'
+import { questions as web2Questions } from './web2/questions'
 import { lessons as sdcLessons } from './sdc/lessons'
 import { questions as sdcQuestions } from './sdc/questions'
 
 const EXAM = { minutes: 90, count: 12 }
 
 /**
- * Wave 1 is complete (OS, UML, Algèbre 1, Analyse 1). SD en C is still a small
- * demo; Web 2, Prog C, RO and Proba appear as "bientôt".
+ * Waves 1 and 2 are complete (OS, UML, Algèbre 1, Analyse 1, Web 2, SD en C,
+ * Prog C). RO and Proba appear as "bientôt".
  */
 export const modules: ModuleDef[] = [
   {
@@ -70,9 +74,9 @@ export const modules: ModuleDef[] = [
     examAt: '2026-12-29T09:00',
     wave: 2,
     color: '#10b981',
-    lessons: [],
-    questions: [],
-    exam: EXAM,
+    lessons: web2Lessons,
+    questions: web2Questions,
+    exam: { minutes: 90, count: 20 },
   },
   {
     id: 'sdc',
@@ -93,9 +97,9 @@ export const modules: ModuleDef[] = [
     examAt: '2026-12-31T10:45',
     wave: 2,
     color: '#64748b',
-    lessons: [],
-    questions: [],
-    exam: EXAM,
+    lessons: pcLessons,
+    questions: pcQuestions,
+    exam: { minutes: 90, count: 20 },
   },
   {
     id: 'ro',

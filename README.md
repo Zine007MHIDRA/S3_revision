@@ -28,7 +28,7 @@ Texte riche : `$maths$`, `$$maths affichées$$`, `**gras**`, `` `code` ``, liste
 Règles :
 
 - **Contenu original uniquement.** Ce dépôt est public : ni PDF de cours, ni corrigés, ni sujets d'examen copiés.
-- Chaque clé de réponse `math` est vérifiée par `npm test` (elle doit s'accepter elle-même). Les clés sont recalculées indépendamment : `python scripts/verify_analyse.py`, `verify_analyse_cours.py`, `verify_algebre.py` (sympy) et `bash scripts/verify_os.sh` (exécute réellement les commandes shell). `npm test` vérifie aussi que tout le texte se rend sans erreur LaTeX.
+- Chaque clé de réponse `math` est vérifiée par `npm test` (elle doit s'accepter elle-même). Les clés sont recalculées indépendamment : `python scripts/verify_analyse.py`, `verify_analyse_cours.py`, `verify_algebre.py` (sympy) et `bash scripts/verify_os.sh` (exécute réellement les commandes shell), `python scripts/verify_c.py` (compile et exécute avec gcc chaque question de code C et chaque trace), `python scripts/verify_js.py` (exécute avec Node les questions JavaScript) ; pour ces deux derniers, lancer d'abord `npx vite-node scripts/dump_code.ts > scripts/.code_dump.json`. `npm test` vérifie aussi que tout le texte se rend sans erreur LaTeX.
 - Respecter le programme : pas de code des graphes (SD en C) ; Proba sans Khi-deux, Student, Fisher, Cauchy ; RO sans séparation (branch & bound), Dijkstra ni Bellman.
 
 ## Déployer sur Vercel
@@ -44,5 +44,5 @@ Règles :
 |---|---|---|
 | 0 | squelette + Analyse 1 (DL, courbes paramétrées) + démos OS et SD en C | fait |
 | 1 | OS (64 questions), UML (44), Algèbre 1 (41), Analyse 1 complète (suites, continuité, dérivabilité, DL, courbes : 61 questions) | fait |
-| 2 | Web 2, SD en C, Prog C | à faire |
+| 2 | SD en C (59 questions), Prog C S1 (42), Web 2 (73) | fait |
 | 3 | RO, Proba | à faire |
