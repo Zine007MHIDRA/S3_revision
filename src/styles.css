@@ -849,3 +849,21 @@ details summary {
     break-inside: avoid;
   }
 }
+
+/* ---------- Tab panels (kept mounted, only hidden) ---------- */
+.tab-panel[hidden] {
+  display: none;
+}
+.tab-panel {
+  animation: panel-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

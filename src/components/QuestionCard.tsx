@@ -1,16 +1,24 @@
 import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Question } from '../types'
 import { emptyAnswer, grade, isAnswered, type Answer, type Grade } from '../engine/grade'
 import { record } from '../lib/storage'
 import { AnswerInput } from './AnswerInput'
 import { Inline, Rich } from './Rich'
 
+type Saved = { value: Answer; result: Grade | null; showHint: boolean }
+/** In-memory cache so an answer survives leaving and re-entering the module (until a full reload). */
+const saved = new Map<string, Saved>()
+
 /** Practice mode: answer, check, see the explanation. Records progress. */
 export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: boolean) => void }) {
-  const [value, setValue] = useState<Answer>(() => emptyAnswer(q))
-  const [result, setResult] = useState<Grade | null>(null)
-  const [showHint, setShowHint] = useState(false)
+  const [value, setValue] = useState<Answer>(() => saved.get(q.id)?.value ?? emptyAnswer(q))
+  const [result, setResult] = useState<Grade | null>(() => saved.get(q.id)?.result ?? null)
+  const [showHint, setShowHint] = useState(() => saved.get(q.id)?.showHint ?? false)
+
+  useEffect(() => {
+    saved.set(q.id, { value, result, showHint })
+  }, [q.id, value, result, showHint])
 
   function check() {
     if (result || !isAnswered(q, value)) return

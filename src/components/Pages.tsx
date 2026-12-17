@@ -121,6 +121,13 @@ function ModuleView({ id }: { id: string }) {
   const [tab, setTab] = useState<Tab>(
     wanted === 'pratique' || wanted === 'examen' || (wanted === 'fiche' && mod?.cheatsheet) ? (wanted as Tab) : 'cours',
   )
+  // Panels are mounted on first visit and then only hidden, so switching tabs never
+  // throws away answers, the current question or a mock exam in progress.
+  const [visited, setVisited] = useState<Set<Tab>>(() => new Set([tab]))
+  function go(t: Tab) {
+    setTab(t)
+    setVisited((v) => (v.has(t) ? v : new Set(v).add(t)))
+  }
   if (!mod) return <p className="empty">Module introuvable. <Link to="/">Retour</Link></p>
   const c = countdown(mod.examAt)
   return (
@@ -153,18 +160,32 @@ function ModuleView({ id }: { id: string }) {
             ...(mod.cheatsheet ? ([['fiche', 'Fiche']] as [Tab, string][]) : []),
           ] as [Tab, string][]
         ).map(([t, label]) => (
-          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
+          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => go(t)}>
             {label}
             {tab === t && <motion.span layoutId="tab-underline" className="tab-underline" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
           </button>
         ))}
       </div>
-      <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: EASE }}>
-        {tab === 'cours' && <Cours mod={mod} />}
-        {tab === 'pratique' && <Practice questions={mod.questions} empty="Les questions de ce module arrivent bientôt." />}
-        {tab === 'examen' && <ExamRunner mod={mod} />}
-        {tab === 'fiche' && mod.cheatsheet && <SheetTab mod={mod} />}
-      </motion.div>
+      {visited.has('cours') && (
+        <div className="tab-panel" hidden={tab !== 'cours'}>
+          <Cours mod={mod} />
+        </div>
+      )}
+      {visited.has('pratique') && (
+        <div className="tab-panel" hidden={tab !== 'pratique'}>
+          <Practice questions={mod.questions} empty="Les questions de ce module arrivent bientôt." />
+        </div>
+      )}
+      {visited.has('examen') && (
+        <div className="tab-panel" hidden={tab !== 'examen'}>
+          <ExamRunner mod={mod} />
+        </div>
+      )}
+      {visited.has('fiche') && mod.cheatsheet && (
+        <div className="tab-panel" hidden={tab !== 'fiche'}>
+          <SheetTab mod={mod} />
+        </div>
+      )}
     </div>
   )
 }

@@ -1,14 +1,23 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Question } from '../types'
 import { QuestionCard } from './QuestionCard'
 
 /** Step through a list of questions, optionally filtered by topic. */
+type Session = { topic: string; idx: number; done: Record<string, boolean> }
+/** Remembers filter, position and session score per question list while the app stays open. */
+const sessions = new Map<string, Session>()
+
 export function Practice({ questions, empty }: { questions: Question[]; empty?: string }) {
-  const [topic, setTopic] = useState<string>('Tous')
-  const [idx, setIdx] = useState(0)
+  const sessionKey = `${questions[0]?.id ?? ''}|${questions.length}`
+  const [topic, setTopic] = useState<string>(() => sessions.get(sessionKey)?.topic ?? 'Tous')
+  const [idx, setIdx] = useState(() => sessions.get(sessionKey)?.idx ?? 0)
   const dir = useRef(1)
-  const [done, setDone] = useState<Record<string, boolean>>({})
+  const [done, setDone] = useState<Record<string, boolean>>(() => sessions.get(sessionKey)?.done ?? {})
+
+  useEffect(() => {
+    sessions.set(sessionKey, { topic, idx, done })
+  }, [sessionKey, topic, idx, done])
 
   const topics = useMemo(() => ['Tous', ...Array.from(new Set(questions.map((q) => q.topic)))], [questions])
   const list = useMemo(() => (topic === 'Tous' ? questions : questions.filter((q) => q.topic === topic)), [questions, topic])
