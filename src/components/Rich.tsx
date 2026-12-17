@@ -29,12 +29,22 @@ export function Inline({ text }: { text: string }) {
   )
 }
 
+/** Split a table row on unescaped pipes; `\|` stands for a literal pipe inside a cell. */
 function splitRow(line: string): string[] {
-  return line
-    .trim()
-    .replace(/^\||\|$/g, '')
-    .split('|')
-    .map((c) => c.trim())
+  const cells: string[] = []
+  let cur = ''
+  const body = line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '')
+  for (let i = 0; i < body.length; i++) {
+    if (body[i] === '\\' && body[i + 1] === '|') {
+      cur += '|'
+      i++
+    } else if (body[i] === '|') {
+      cells.push(cur.trim())
+      cur = ''
+    } else cur += body[i]
+  }
+  cells.push(cur.trim())
+  return cells
 }
 
 type Item = { text: string; children: string[] }
@@ -50,6 +60,18 @@ export function Rich({ text }: { text: string }) {
     const trimmed = line.trim()
     if (trimmed === '') {
       i++
+      continue
+    }
+    if (trimmed.startsWith('```')) {
+      const code: string[] = []
+      i++
+      while (i < lines.length && !lines[i].trim().startsWith('```')) code.push(lines[i++])
+      i++ // closing fence
+      out.push(
+        <pre key={key++} className="code">
+          <code>{code.join('\n')}</code>
+        </pre>,
+      )
       continue
     }
     if (trimmed.startsWith('$$') && trimmed.endsWith('$$') && trimmed.length > 4) {
@@ -134,6 +156,7 @@ export function Rich({ text }: { text: string }) {
       i < lines.length &&
       lines[i].trim() !== '' &&
       !lines[i].trim().startsWith('|') &&
+      !lines[i].trim().startsWith('```') &&
       !/^(- |\d+\. )/.test(lines[i].trim()) &&
       !(lines[i].trim().startsWith('$$') && lines[i].trim().endsWith('$$') && lines[i].trim().length > 4)
     ) {

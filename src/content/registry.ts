@@ -1,7 +1,10 @@
 import type { ModuleDef } from '../types'
 import { lessons as analyseLessons } from './analyse/lessons'
 import { questions as analyseQuestions } from './analyse/questions'
-import { lessons as osLessons, questions as osQuestions } from './os/content'
+import { lessons as osLessons } from './os/lessons'
+import { questions as osQuestions } from './os/questions'
+import { lessons as umlLessons } from './uml/lessons'
+import { questions as umlQuestions } from './uml/questions'
 import { lessons as sdcLessons, questions as sdcQuestions } from './sdc/content'
 
 const EXAM = { minutes: 90, count: 12 }
@@ -20,7 +23,7 @@ export const modules: ModuleDef[] = [
     color: '#0ea5e9',
     lessons: osLessons,
     questions: osQuestions,
-    exam: EXAM,
+    exam: { minutes: 90, count: 25 },
   },
   {
     id: 'uml',
@@ -29,9 +32,9 @@ export const modules: ModuleDef[] = [
     examAt: '2026-12-25T10:45',
     wave: 1,
     color: '#8b5cf6',
-    lessons: [],
-    questions: [],
-    exam: EXAM,
+    lessons: umlLessons,
+    questions: umlQuestions,
+    exam: { minutes: 120, count: 25 },
   },
   {
     id: 'algebre',
