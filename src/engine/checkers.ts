@@ -64,11 +64,16 @@ function close(a: number, b: number): boolean {
 /** Deterministic points so a check is stable between renders. */
 const POINTS = [0.37, 0.83, 1.21, 1.67, 2.19, 0.55]
 
-export function checkMath(q: Pick<MathQ, 'answer' | 'vars'>, input: string): boolean {
+export function checkMath(q: Pick<MathQ, 'answer' | 'vars' | 'tol'>, input: string): boolean {
   if (!input.trim() || input.length > 200) return false
   try {
     const vars = q.vars ?? []
-    if (vars.length === 0) return close(evalAt(q.answer, {}), evalAt(input, {}))
+    if (vars.length === 0) {
+      const want = evalAt(q.answer, {})
+      const got = evalAt(input, {})
+      if (q.tol !== undefined) return Number.isFinite(got) && Math.abs(got - want) <= q.tol
+      return close(want, got)
+    }
     return POINTS.every((_, i) => {
       const scope: Record<string, number> = {}
       vars.forEach((v, j) => (scope[v] = POINTS[(i + j * 2) % POINTS.length]))

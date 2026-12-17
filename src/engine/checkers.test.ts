@@ -22,6 +22,13 @@ describe('checkMath', () => {
     expect(checkMath({ answer: '-e/2' }, '-e/2')).toBe(true)
     expect(checkMath({ answer: 'ln(2)' }, 'ln(2)')).toBe(true)
   })
+  it('honours an absolute tolerance for rounded table values', () => {
+    const q = { answer: 'exp(-1.5)', tol: 0.0006 }
+    expect(checkMath(q, '0.2231')).toBe(true)
+    expect(checkMath(q, '0,223')).toBe(true)
+    expect(checkMath(q, '0.2200')).toBe(false)
+    expect(checkMath({ answer: '0.8413' }, '0.84')).toBe(false) // no tol: strict
+  })
   it('rejects garbage and empty input', () => {
     expect(checkMath({ answer: '1' }, '')).toBe(false)
     expect(checkMath({ answer: '1' }, '((')).toBe(false)

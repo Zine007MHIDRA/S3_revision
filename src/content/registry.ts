@@ -13,14 +13,18 @@ import { lessons as pcLessons } from './progc/lessons'
 import { questions as pcQuestions } from './progc/questions'
 import { lessons as web2Lessons } from './web2/lessons'
 import { questions as web2Questions } from './web2/questions'
+import { lessons as roLessons } from './ro/lessons'
+import { questions as roQuestions } from './ro/questions'
+import { lessons as probaLessons } from './proba/lessons'
+import { questions as probaQuestions } from './proba/questions'
 import { lessons as sdcLessons } from './sdc/lessons'
 import { questions as sdcQuestions } from './sdc/questions'
 
 const EXAM = { minutes: 90, count: 12 }
 
 /**
- * Waves 1 and 2 are complete (OS, UML, Algèbre 1, Analyse 1, Web 2, SD en C,
- * Prog C). RO and Proba appear as "bientôt".
+ * All nine modules are live (OS, UML, Algèbre 1, Analyse 1, Web 2, SD en C,
+ * Prog C, RO, Proba).
  */
 export const modules: ModuleDef[] = [
   {
@@ -109,9 +113,9 @@ export const modules: ModuleDef[] = [
     wave: 3,
     color: '#ec4899',
     outOfScope: ['Méthode de séparation (branch & bound)', 'Dijkstra et Bellman', 'Les flots restent au programme'],
-    lessons: [],
-    questions: [],
-    exam: EXAM,
+    lessons: roLessons,
+    questions: roQuestions,
+    exam: { minutes: 90, count: 14 },
   },
   {
     id: 'proba',
@@ -121,9 +125,9 @@ export const modules: ModuleDef[] = [
     wave: 3,
     color: '#84cc16',
     outOfScope: ['Lois du Khi-deux, de Student, de Fisher et de Cauchy'],
-    lessons: [],
-    questions: [],
-    exam: EXAM,
+    lessons: probaLessons,
+    questions: probaQuestions,
+    exam: { minutes: 90, count: 20 },
   },
 ]
 

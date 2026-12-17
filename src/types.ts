@@ -29,6 +29,11 @@ export type MathQ = QBase & {
   answer: string
   /** Variables when the answer is a function (checked at random points). */
   vars?: string[]
+  /**
+   * Absolute tolerance for numeric answers (e.g. 0.0006 when the student reads a
+   * probability from a table rounded to 4 decimals). Default: relative 1e-6.
+   */
+  tol?: number
   hint?: string
 }
 
