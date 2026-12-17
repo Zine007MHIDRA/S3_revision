@@ -44,5 +44,5 @@ Règles :
 |---|---|---|
 | 0 | squelette + Analyse 1 (DL, courbes paramétrées) + démos OS et SD en C | fait |
 | 1 | OS (64 questions), UML (44), Algèbre 1 (41), Analyse 1 complète (suites, continuité, dérivabilité, DL, courbes : 61 questions) | fait |
-| 2 | SD en C (59 questions), Prog C S1 (42), Web 2 (73) | fait |
+| 2 | SD en C (68 questions), Prog C S1 (55), Web 2 (73) | fait |
 | 3 | RO, Proba | à faire |
