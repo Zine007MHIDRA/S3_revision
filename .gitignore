@@ -3,3 +3,5 @@ dist
 .vercel
 *.log
 .DS_Store
+study_plan.md
+s3_listing.txt
