@@ -56,6 +56,8 @@ export type ModuleDef = {
   /** Tell the student what is deliberately out of the exam. */
   outOfScope?: string[]
   lessons: Lesson[]
+  /** One-page printable summary (rich text with `### ` section headings). */
+  cheatsheet?: string
   questions: Question[]
   exam: { minutes: number; count: number }
 }

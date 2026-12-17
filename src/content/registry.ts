@@ -1,4 +1,13 @@
 import type { ModuleDef } from '../types'
+import { cheatsheet as osSheet } from './os/cheatsheet'
+import { cheatsheet as umlSheet } from './uml/cheatsheet'
+import { cheatsheet as algebreSheet } from './algebre/cheatsheet'
+import { cheatsheet as analyseSheet } from './analyse/cheatsheet'
+import { cheatsheet as web2Sheet } from './web2/cheatsheet'
+import { cheatsheet as sdcSheet } from './sdc/cheatsheet'
+import { cheatsheet as progcSheet } from './progc/cheatsheet'
+import { cheatsheet as roSheet } from './ro/cheatsheet'
+import { cheatsheet as probaSheet } from './proba/cheatsheet'
 import { lessons as analyseDlLessons } from './analyse/lessons'
 import { lessonsCours as analyseCoursLessons } from './analyse/lessons-cours'
 import { questions as analyseDlQuestions } from './analyse/questions'
@@ -35,6 +44,7 @@ export const modules: ModuleDef[] = [
     wave: 1,
     color: '#0ea5e9',
     lessons: osLessons,
+    cheatsheet: osSheet,
     questions: osQuestions,
     exam: { minutes: 90, count: 25 },
   },
@@ -46,6 +56,7 @@ export const modules: ModuleDef[] = [
     wave: 1,
     color: '#8b5cf6',
     lessons: umlLessons,
+    cheatsheet: umlSheet,
     questions: umlQuestions,
     exam: { minutes: 120, count: 25 },
   },
@@ -57,6 +68,7 @@ export const modules: ModuleDef[] = [
     wave: 1,
     color: '#f43f5e',
     lessons: algLessons,
+    cheatsheet: algebreSheet,
     questions: algQuestions,
     exam: { minutes: 90, count: 16 },
   },
@@ -68,6 +80,7 @@ export const modules: ModuleDef[] = [
     wave: 1,
     color: '#f59e0b',
     lessons: [...analyseCoursLessons, ...analyseDlLessons],
+    cheatsheet: analyseSheet,
     questions: [...analyseCoursQuestions, ...analyseDlQuestions],
     exam: { minutes: 90, count: 18 },
   },
@@ -79,6 +92,7 @@ export const modules: ModuleDef[] = [
     wave: 2,
     color: '#10b981',
     lessons: web2Lessons,
+    cheatsheet: web2Sheet,
     questions: web2Questions,
     exam: { minutes: 90, count: 20 },
   },
@@ -91,6 +105,7 @@ export const modules: ModuleDef[] = [
     color: '#06b6d4',
     outOfScope: ['Code des graphes (retiré par le prof)'],
     lessons: sdcLessons,
+    cheatsheet: sdcSheet,
     questions: sdcQuestions,
     exam: { minutes: 90, count: 20 },
   },
@@ -102,6 +117,7 @@ export const modules: ModuleDef[] = [
     wave: 2,
     color: '#64748b',
     lessons: pcLessons,
+    cheatsheet: progcSheet,
     questions: pcQuestions,
     exam: { minutes: 90, count: 20 },
   },
@@ -114,6 +130,7 @@ export const modules: ModuleDef[] = [
     color: '#ec4899',
     outOfScope: ['Méthode de séparation (branch & bound)', 'Dijkstra et Bellman', 'Les flots restent au programme'],
     lessons: roLessons,
+    cheatsheet: roSheet,
     questions: roQuestions,
     exam: { minutes: 90, count: 14 },
   },
@@ -126,6 +143,7 @@ export const modules: ModuleDef[] = [
     color: '#84cc16',
     outOfScope: ['Lois du Khi-deux, de Student, de Fisher et de Cauchy'],
     lessons: probaLessons,
+    cheatsheet: probaSheet,
     questions: probaQuestions,
     exam: { minutes: 90, count: 20 },
   },

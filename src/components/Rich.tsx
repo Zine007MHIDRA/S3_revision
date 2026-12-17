@@ -74,6 +74,15 @@ export function Rich({ text }: { text: string }) {
       )
       continue
     }
+    if (trimmed.startsWith('### ')) {
+      out.push(
+        <h4 key={key++} className="sheet-h">
+          <Inline text={trimmed.slice(4)} />
+        </h4>,
+      )
+      i++
+      continue
+    }
     if (trimmed.startsWith('$$') && trimmed.endsWith('$$') && trimmed.length > 4) {
       out.push(<div key={key++} className="display" dangerouslySetInnerHTML={{ __html: tex(trimmed.slice(2, -2), true) }} />)
       i++
@@ -117,9 +126,12 @@ export function Rich({ text }: { text: string }) {
     if (/^(- |\d+\. )/.test(trimmed)) {
       const ordered = /^\d+\. /.test(trimmed)
       const items: Item[] = []
+      // a change of marker type (bullets <-> numbers) starts a new list
+      const sameKind = (l: string) => (ordered ? /^\d+\. /.test(l) : /^- /.test(l))
       while (i < lines.length) {
         const l = lines[i]
         if (/^(- |\d+\. )/.test(l)) {
+          if (!sameKind(l)) break
           items.push({ text: l.replace(/^(- |\d+\. )/, ''), children: [] })
           i++
         } else if (/^\s{2,}(- |\d+\. )/.test(l) && items.length) {
@@ -157,6 +169,7 @@ export function Rich({ text }: { text: string }) {
       lines[i].trim() !== '' &&
       !lines[i].trim().startsWith('|') &&
       !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('### ') &&
       !/^(- |\d+\. )/.test(lines[i].trim()) &&
       !(lines[i].trim().startsWith('$$') && lines[i].trim().endsWith('$$') && lines[i].trim().length > 4)
     ) {

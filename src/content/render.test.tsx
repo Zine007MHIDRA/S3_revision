@@ -39,3 +39,33 @@ describe('every text renders without LaTeX errors', () => {
       }
   })
 })
+
+describe('cheat sheets', () => {
+  for (const m of modules) {
+    it(`${m.id}: exists, renders cleanly and fits one page`, () => {
+      expect(m.cheatsheet, `${m.id} has a cheatsheet`).toBeTruthy()
+      const text = m.cheatsheet as string
+      expect(text.length, `${m.id} cheatsheet length`).toBeLessThanOrEqual(7600)
+      const out = html(<Rich text={text} />)
+      expect(out, m.id).not.toContain('katex-error')
+      const visible = out.replace(/<(code|pre)[\s\S]*?<\/\1>/g, '')
+      expect(visible, `${m.id} raw bold markers`).not.toContain('**')
+      expect(visible, `${m.id} raw heading markers`).not.toContain('### ')
+      expect(visible, `${m.id} raw table rows`).not.toMatch(/\|\s*---/)
+    })
+  }
+})
+
+describe('Rich lists', () => {
+  it('starts a new list when the marker type changes', () => {
+    const out = html(<Rich text={'1. un\n2. deux\n- puce a\n- puce b'} />)
+    expect((out.match(/<ol>/g) ?? []).length).toBe(1)
+    expect((out.match(/<ul>/g) ?? []).length).toBe(1)
+    expect(out).toContain('<li>puce a</li>')
+  })
+  it('renders ### as a heading and keeps math intact', () => {
+    const out = html(<Rich text={'### Hyperplan $a_1x_1$\ntexte'} />)
+    expect(out).toContain('<h4')
+    expect(out).toContain('katex')
+  })
+})

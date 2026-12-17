@@ -54,9 +54,14 @@ export function Home() {
             Prochain : <strong>{next.title}</strong> · {fmtDate(next.examAt)} · <b>{countdown(next.examAt).label}</b>
           </p>
         )}
-        <Link to="/weak" className="btn primary">
-          Points faibles ({weakCount})
-        </Link>
+        <div className="hero-actions">
+          <Link to="/weak" className="btn primary">
+            Points faibles ({weakCount})
+          </Link>
+          <Link to="/fiches" className="btn">
+            Toutes les fiches
+          </Link>
+        </div>
       </header>
       <motion.div className="grid" variants={gridV} initial="hidden" animate="show">
         {sorted.map((m) => {
@@ -97,7 +102,7 @@ export function Home() {
   )
 }
 
-type Tab = 'cours' | 'pratique' | 'examen'
+type Tab = 'cours' | 'pratique' | 'examen' | 'fiche'
 
 /** Keyed on the id so switching module resets the tab, exam and practice state. */
 export function ModulePage() {
@@ -137,6 +142,7 @@ function ModuleView({ id }: { id: string }) {
             ['cours', `Cours (${mod.lessons.length})`],
             ['pratique', `Entraînement (${mod.questions.length})`],
             ['examen', 'Examen blanc'],
+            ...(mod.cheatsheet ? ([['fiche', 'Fiche']] as [Tab, string][]) : []),
           ] as [Tab, string][]
         ).map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
@@ -149,6 +155,7 @@ function ModuleView({ id }: { id: string }) {
         {tab === 'cours' && <Cours mod={mod} />}
         {tab === 'pratique' && <Practice questions={mod.questions} empty="Les questions de ce module arrivent bientôt." />}
         {tab === 'examen' && <ExamRunner mod={mod} />}
+        {tab === 'fiche' && mod.cheatsheet && <SheetTab mod={mod} />}
       </motion.div>
     </div>
   )
@@ -190,6 +197,74 @@ export function Weak() {
         <p>Les questions ratées, à refaire jusqu'à ce qu'elles passent en « maîtrisées » (1 jour puis 3 jours d'intervalle).</p>
       </header>
       <Practice questions={items} empty="Rien à revoir pour le moment. Fais des QCM ou un examen blanc d'abord." />
+    </div>
+  )
+}
+
+/** One A4 page: dense two-column summary of a module. */
+export function Sheet({ mod }: { mod: ModuleDef }) {
+  if (!mod.cheatsheet) return null
+  return (
+    <article className="sheet" style={{ ['--accent' as string]: mod.color }}>
+      <header className="sheet-head">
+        <strong>{mod.short}</strong>
+        <span>
+          {mod.title} · examen {fmtDate(mod.examAt)}
+        </span>
+      </header>
+      <div className="sheet-body">
+        <Rich text={mod.cheatsheet} />
+      </div>
+      {mod.outOfScope && <p className="sheet-scope">Hors programme : {mod.outOfScope.join(' · ')}</p>}
+    </article>
+  )
+}
+
+function SheetTab({ mod }: { mod: ModuleDef }) {
+  return (
+    <section>
+      <div className="actions no-print">
+        <Link to={`/fiche/${mod.id}`} className="btn primary">
+          Version imprimable (A4)
+        </Link>
+      </div>
+      <Sheet mod={mod} />
+    </section>
+  )
+}
+
+/** Print view for one module: only the sheet, plus a toolbar hidden on paper. */
+export function SheetPage() {
+  const { id = '' } = useParams()
+  const mod = byId(id)
+  if (!mod || !mod.cheatsheet) return <p className="empty">Fiche introuvable. <Link to="/">Retour</Link></p>
+  return (
+    <div>
+      <div className="toolbar no-print">
+        <Link to={`/m/${mod.id}`}>← {mod.short}</Link>
+        <button className="btn primary" onClick={() => window.print()}>
+          Imprimer / PDF
+        </button>
+      </div>
+      <Sheet mod={mod} />
+    </div>
+  )
+}
+
+/** All sheets, one per page, in exam order. */
+export function AllSheets() {
+  const sorted = [...modules].filter((m) => m.cheatsheet).sort((a, b) => a.examAt.localeCompare(b.examAt))
+  return (
+    <div>
+      <div className="toolbar no-print">
+        <Link to="/">← Tous les modules</Link>
+        <button className="btn primary" onClick={() => window.print()}>
+          Tout imprimer ({sorted.length} pages)
+        </button>
+      </div>
+      {sorted.map((m) => (
+        <Sheet key={m.id} mod={m} />
+      ))}
     </div>
   )
 }
