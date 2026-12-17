@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { allQuestions, byId, modules } from '../content/registry'
 import { isWeak, load, resetAll } from '../lib/storage'
 import type { ModuleDef } from '../types'
@@ -58,6 +58,9 @@ export function Home() {
           <Link to="/weak" className="btn primary">
             Points faibles ({weakCount})
           </Link>
+          <Link to="/plan" className="btn">
+            Planning
+          </Link>
           <Link to="/fiches" className="btn">
             Toutes les fiches
           </Link>
@@ -112,7 +115,12 @@ export function ModulePage() {
 
 function ModuleView({ id }: { id: string }) {
   const mod = byId(id)
-  const [tab, setTab] = useState<Tab>('cours')
+  const [params] = useSearchParams()
+  // ?tab=examen etc. lets the planning link straight to the right tab
+  const wanted = params.get('tab')
+  const [tab, setTab] = useState<Tab>(
+    wanted === 'pratique' || wanted === 'examen' || (wanted === 'fiche' && mod?.cheatsheet) ? (wanted as Tab) : 'cours',
+  )
   if (!mod) return <p className="empty">Module introuvable. <Link to="/">Retour</Link></p>
   const c = countdown(mod.examAt)
   return (
