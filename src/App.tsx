@@ -1,17 +1,37 @@
-import { HashRouter, Route, Routes } from 'react-router-dom'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Home, ModulePage, Weak } from './components/Pages'
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation()
   return (
-    <HashRouter>
-      <main className="shell">
-        <Routes>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/m/:id" element={<ModulePage />} />
           <Route path="/weak" element={<Weak />} />
           <Route path="*" element={<Home />} />
         </Routes>
-      </main>
+      </motion.div>
+    </AnimatePresence>
+  )
+}
+
+export default function App() {
+  return (
+    <HashRouter>
+      <MotionConfig reducedMotion="user">
+        <main className="shell">
+          <AnimatedRoutes />
+        </main>
+      </MotionConfig>
     </HashRouter>
   )
 }

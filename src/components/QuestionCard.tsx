@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { useState } from 'react'
 import type { Question } from '../types'
 import { emptyAnswer, grade, isAnswered, type Answer, type Grade } from '../engine/grade'
@@ -25,7 +26,11 @@ export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: b
   }
 
   return (
-    <article className="card question">
+    <motion.article
+      className="card question"
+      animate={result ? (result.correct ? { scale: [1, 1.012, 1] } : { x: [0, -8, 8, -5, 5, 0] }) : {}}
+      transition={{ duration: 0.4 }}
+    >
       <div className="q-head">
         <span className="chip">{q.topic}</span>
         <span className="chip ghost">{q.type === 'qcm' ? 'QCM' : q.type === 'code' ? 'Code à compléter' : 'Réponse calculée'}</span>
@@ -55,7 +60,13 @@ export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: b
         )}
       </div>
       {result && (
-        <div className={['feedback', result.correct ? 'ok' : 'ko'].join(' ')} role="status">
+        <motion.div
+          className={['feedback', result.correct ? 'ok' : 'ko'].join(' ')}
+          role="status"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.15 }}
+        >
           <strong>{result.correct ? 'Correct ✔' : 'Pas tout à fait ✘'}</strong>
           {!result.correct && q.type === 'math' && (
             <p>
@@ -68,8 +79,8 @@ export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: b
             </p>
           )}
           <Rich text={q.explain} />
-        </div>
+        </motion.div>
       )}
-    </article>
+    </motion.article>
   )
 }

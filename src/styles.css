@@ -1,9 +1,12 @@
 :root {
-  --bg: #f6f7f9;
+  --bg: #f7f6f3;
   --card: #ffffff;
   --text: #14171f;
   --muted: #5b6475;
-  --line: #e3e6ec;
+  --line: #e6e4df;
+  --shadow: 0 1px 2px rgb(20 23 31 / 0.04), 0 4px 14px rgb(20 23 31 / 0.05);
+  --shadow-lg: 0 2px 4px rgb(20 23 31 / 0.05), 0 14px 32px rgb(20 23 31 / 0.1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --accent: #4f46e5;
   --ok: #15803d;
   --ok-bg: #e8f7ee;
@@ -16,7 +19,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1116;
+    --bg: #0c0e13;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.25);
+    --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.35), 0 14px 32px rgb(0 0 0 / 0.45);
     --card: #171b23;
     --text: #e8ebf1;
     --muted: #9aa3b5;
@@ -38,7 +43,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.6 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 .shell {
   max-width: 920px;
@@ -53,6 +59,8 @@ h1 {
   font-size: clamp(1.6rem, 5vw, 2.2rem);
   margin: 0 0 8px;
   line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 h2,
 h3,
@@ -60,7 +68,7 @@ h4 {
   margin: 0 0 8px;
 }
 code {
-  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
   font-size: 0.92em;
   background: color-mix(in srgb, var(--text) 8%, transparent);
   padding: 1px 6px;
@@ -69,6 +77,12 @@ code {
 button {
   font: inherit;
   cursor: pointer;
+}
+a,
+button,
+.choice,
+.dot {
+  transition: transform 0.15s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
 }
 :focus-visible {
   outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
@@ -95,19 +109,26 @@ button {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 18px;
   margin: 0 0 14px;
+  box-shadow: var(--shadow);
 }
 .module {
   display: block;
   color: inherit;
   margin: 0;
-  border-top: 5px solid var(--accent);
-  transition: transform 0.15s, box-shadow 0.15s;
+  border-top: 4px solid var(--accent);
+  height: 100%;
 }
 .module:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.module:active {
+  transform: translateY(-1px) scale(0.99);
+}
+.grid > div {
+  display: block;
 }
 .module.past {
   opacity: 0.55;
@@ -184,8 +205,10 @@ button {
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
   overflow-x: auto;
+  overflow-y: hidden;
 }
 .tabs button {
+  position: relative;
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -195,8 +218,16 @@ button {
 }
 .tabs button.active {
   color: var(--text);
-  border-bottom-color: var(--accent);
   font-weight: 700;
+}
+.tab-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
 }
 
 /* Rich text */
@@ -300,6 +331,10 @@ th {
   font-weight: 700;
   color: var(--muted);
 }
+.choice:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
 .choice.on {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
@@ -348,7 +383,7 @@ input.blank.wrong {
 input.math {
   width: 100%;
   font: inherit;
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
   padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid var(--line);
@@ -386,6 +421,22 @@ input.math.wrong {
   border-radius: 10px;
   font-weight: 600;
   display: inline-block;
+  box-shadow: var(--shadow);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: none;
+}
+.btnchip:hover {
+  border-color: var(--accent);
+}
+.dot:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
 }
 .btn.primary {
   background: var(--accent);
@@ -527,7 +578,10 @@ details summary {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { allQuestions, byId, modules } from '../content/registry'
@@ -8,6 +9,9 @@ import { Practice } from './Practice'
 import { Rich } from './Rich'
 
 const DAY = 86_400_000
+const EASE = [0.22, 1, 0.36, 1] as const
+const gridV = { hidden: {}, show: { transition: { staggerChildren: 0.045 } } }
+const itemV = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } } }
 
 function countdown(examAt: string, now = Date.now()): { label: string; past: boolean; urgent: boolean } {
   const ms = new Date(examAt).getTime() - now
@@ -54,14 +58,15 @@ export function Home() {
           Points faibles ({weakCount})
         </Link>
       </header>
-      <div className="grid">
+      <motion.div className="grid" variants={gridV} initial="hidden" animate="show">
         {sorted.map((m) => {
           const c = countdown(m.examAt)
           const { pct, seen } = mastery(m)
           const lastExam = exams.filter((e) => e.moduleId === m.id).at(-1)
           const ready = m.questions.length > 0
           return (
-            <Link key={m.id} to={`/m/${m.id}`} className={['card', 'module', c.past ? 'past' : ''].join(' ')} style={{ ['--accent' as string]: m.color }}>
+            <motion.div key={m.id} variants={itemV} style={{ ['--accent' as string]: m.color }}>
+            <Link to={`/m/${m.id}`} className={['card', 'module', c.past ? 'past' : ''].join(' ')}>
               <div className="m-top">
                 <h2>{m.short}</h2>
                 <span className={['count', c.urgent ? 'urgent' : ''].join(' ')}>{c.label}</span>
@@ -69,16 +74,17 @@ export function Home() {
               <p className="m-title">{m.title}</p>
               <p className="m-date">{fmtDate(m.examAt)}</p>
               <div className="bar" aria-label={`Maîtrisé à ${pct} pour cent`}>
-                <div style={{ width: `${pct}%` }} />
+                <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: EASE, delay: 0.25 }} />
               </div>
               <p className="m-meta">
                 {ready ? `${pct} % maîtrisé · ${seen}/${m.questions.length} vues` : `Bientôt (vague ${m.wave})`}
                 {lastExam && ` · dernier examen ${lastExam.score}/${lastExam.total}`}
               </p>
             </Link>
+            </motion.div>
           )
         })}
-      </div>
+      </motion.div>
       <footer className="foot">
         <button
           className="link"
@@ -135,12 +141,15 @@ function ModuleView({ id }: { id: string }) {
         ).map(([t, label]) => (
           <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
             {label}
+            {tab === t && <motion.span layoutId="tab-underline" className="tab-underline" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}
           </button>
         ))}
       </div>
-      {tab === 'cours' && <Cours mod={mod} />}
-      {tab === 'pratique' && <Practice questions={mod.questions} empty="Les questions de ce module arrivent bientôt." />}
-      {tab === 'examen' && <ExamRunner mod={mod} />}
+      <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: EASE }}>
+        {tab === 'cours' && <Cours mod={mod} />}
+        {tab === 'pratique' && <Practice questions={mod.questions} empty="Les questions de ce module arrivent bientôt." />}
+        {tab === 'examen' && <ExamRunner mod={mod} />}
+      </motion.div>
     </div>
   )
 }
