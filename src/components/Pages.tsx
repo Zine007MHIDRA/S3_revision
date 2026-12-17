@@ -1,0 +1,186 @@
+import { useMemo, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { allQuestions, byId, modules } from '../content/registry'
+import { isWeak, load, resetAll } from '../lib/storage'
+import type { ModuleDef } from '../types'
+import { ExamRunner } from './ExamRunner'
+import { Practice } from './Practice'
+import { Rich } from './Rich'
+
+const DAY = 86_400_000
+
+function countdown(examAt: string, now = Date.now()): { label: string; past: boolean; urgent: boolean } {
+  const ms = new Date(examAt).getTime() - now
+  if (ms <= 0) return { label: 'Passé', past: true, urgent: false }
+  const days = Math.floor(ms / DAY)
+  const hours = Math.floor((ms % DAY) / 3_600_000)
+  return { label: days > 0 ? `J-${days} · ${hours} h` : `${hours} h`, past: false, urgent: days < 3 }
+}
+
+function fmtDate(examAt: string): string {
+  return new Date(examAt).toLocaleString('fr-FR', {
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
+function mastery(mod: ModuleDef): { pct: number; seen: number } {
+  const { attempts } = load()
+  if (mod.questions.length === 0) return { pct: 0, seen: 0 }
+  const mastered = mod.questions.filter((q) => attempts[q.id]?.box === 2).length
+  const seen = mod.questions.filter((q) => attempts[q.id]).length
+  return { pct: Math.round((mastered / mod.questions.length) * 100), seen }
+}
+
+export function Home() {
+  const sorted = [...modules].sort((a, b) => a.examAt.localeCompare(b.examAt))
+  const { exams, attempts } = load()
+  const weakCount = Object.values(attempts).filter((a) => isWeak(a)).length
+  const next = sorted.find((m) => !countdown(m.examAt).past)
+  return (
+    <>
+      <header className="hero">
+        <h1>Révision IA · S3</h1>
+        <p>9 examens, du 25 décembre au 2 janvier. Cours courts, QCM, code à compléter, examens blancs chronométrés.</p>
+        {next && (
+          <p className="next">
+            Prochain : <strong>{next.title}</strong> · {fmtDate(next.examAt)} · <b>{countdown(next.examAt).label}</b>
+          </p>
+        )}
+        <Link to="/weak" className="btn primary">
+          Points faibles ({weakCount})
+        </Link>
+      </header>
+      <div className="grid">
+        {sorted.map((m) => {
+          const c = countdown(m.examAt)
+          const { pct, seen } = mastery(m)
+          const lastExam = exams.filter((e) => e.moduleId === m.id).at(-1)
+          const ready = m.questions.length > 0
+          return (
+            <Link key={m.id} to={`/m/${m.id}`} className={['card', 'module', c.past ? 'past' : ''].join(' ')} style={{ ['--accent' as string]: m.color }}>
+              <div className="m-top">
+                <h2>{m.short}</h2>
+                <span className={['count', c.urgent ? 'urgent' : ''].join(' ')}>{c.label}</span>
+              </div>
+              <p className="m-title">{m.title}</p>
+              <p className="m-date">{fmtDate(m.examAt)}</p>
+              <div className="bar" aria-label={`Maîtrisé à ${pct} pour cent`}>
+                <div style={{ width: `${pct}%` }} />
+              </div>
+              <p className="m-meta">
+                {ready ? `${pct} % maîtrisé · ${seen}/${m.questions.length} vues` : `Bientôt (vague ${m.wave})`}
+                {lastExam && ` · dernier examen ${lastExam.score}/${lastExam.total}`}
+              </p>
+            </Link>
+          )
+        })}
+      </div>
+      <footer className="foot">
+        <button
+          className="link"
+          onClick={() => window.confirm('Effacer toute ta progression sur cet appareil ?') && (resetAll(), window.location.reload())}
+        >
+          Réinitialiser ma progression
+        </button>
+      </footer>
+    </>
+  )
+}
+
+type Tab = 'cours' | 'pratique' | 'examen'
+
+/** Keyed on the id so switching module resets the tab, exam and practice state. */
+export function ModulePage() {
+  const { id = '' } = useParams()
+  return <ModuleView key={id} id={id} />
+}
+
+function ModuleView({ id }: { id: string }) {
+  const mod = byId(id)
+  const [tab, setTab] = useState<Tab>('cours')
+  if (!mod) return <p className="empty">Module introuvable. <Link to="/">Retour</Link></p>
+  const c = countdown(mod.examAt)
+  return (
+    <div style={{ ['--accent' as string]: mod.color }}>
+      <nav className="crumbs">
+        <Link to="/">← Tous les modules</Link>
+      </nav>
+      <header className="mod-head">
+        <h1>{mod.title}</h1>
+        <p>
+          {fmtDate(mod.examAt)} · <b>{c.label}</b>
+        </p>
+        {mod.outOfScope && (
+          <div className="scope">
+            <strong>Hors programme / précisions :</strong>
+            <ul>
+              {mod.outOfScope.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </header>
+      <div className="tabs" role="tablist">
+        {(
+          [
+            ['cours', `Cours (${mod.lessons.length})`],
+            ['pratique', `Entraînement (${mod.questions.length})`],
+            ['examen', 'Examen blanc'],
+          ] as [Tab, string][]
+        ).map(([t, label]) => (
+          <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {tab === 'cours' && <Cours mod={mod} />}
+      {tab === 'pratique' && <Practice questions={mod.questions} empty="Les questions de ce module arrivent bientôt." />}
+      {tab === 'examen' && <ExamRunner mod={mod} />}
+    </div>
+  )
+}
+
+function Cours({ mod }: { mod: ModuleDef }) {
+  if (mod.lessons.length === 0) return <p className="empty">Le cours de ce module arrive bientôt (vague {mod.wave}).</p>
+  return (
+    <section>
+      <div className="actions no-print">
+        <button className="btn" onClick={() => window.print()}>
+          Imprimer la fiche
+        </button>
+      </div>
+      {mod.lessons.map((l) => (
+        <article key={l.id} className="card lesson" id={l.id}>
+          <h3>{l.title}</h3>
+          <Rich text={l.body} />
+        </article>
+      ))}
+    </section>
+  )
+}
+
+export function Weak() {
+  const items = useMemo(() => {
+    const { attempts } = load()
+    return allQuestions()
+      .filter(({ q }) => isWeak(attempts[q.id]))
+      .map(({ q }) => q)
+  }, [])
+  return (
+    <div>
+      <nav className="crumbs">
+        <Link to="/">← Tous les modules</Link>
+      </nav>
+      <header className="mod-head">
+        <h1>Points faibles</h1>
+        <p>Les questions ratées, à refaire jusqu'à ce qu'elles passent en « maîtrisées » (1 jour puis 3 jours d'intervalle).</p>
+      </header>
+      <Practice questions={items} empty="Rien à revoir pour le moment. Fais des QCM ou un examen blanc d'abord." />
+    </div>
+  )
+}

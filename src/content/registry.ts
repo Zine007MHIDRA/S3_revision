@@ -1,0 +1,120 @@
+import type { ModuleDef } from '../types'
+import { lessons as analyseLessons } from './analyse/lessons'
+import { questions as analyseQuestions } from './analyse/questions'
+import { lessons as osLessons, questions as osQuestions } from './os/content'
+import { lessons as sdcLessons, questions as sdcQuestions } from './sdc/content'
+
+const EXAM = { minutes: 90, count: 12 }
+
+/**
+ * Wave 0 ships Analyse (first full module) and small demos of OS and SD en C
+ * so every question type is testable. The other modules appear as "bientôt".
+ */
+export const modules: ModuleDef[] = [
+  {
+    id: 'os',
+    title: "Systèmes d'exploitation",
+    short: 'OS',
+    examAt: '2026-12-25T09:00',
+    wave: 1,
+    color: '#0ea5e9',
+    lessons: osLessons,
+    questions: osQuestions,
+    exam: EXAM,
+  },
+  {
+    id: 'uml',
+    title: 'Modélisation orientée objet en UML',
+    short: 'UML',
+    examAt: '2026-12-25T10:45',
+    wave: 1,
+    color: '#8b5cf6',
+    lessons: [],
+    questions: [],
+    exam: EXAM,
+  },
+  {
+    id: 'algebre',
+    title: 'Algèbre 1 (S1)',
+    short: 'Algèbre 1',
+    examAt: '2026-12-28T14:00',
+    wave: 1,
+    color: '#f43f5e',
+    lessons: [],
+    questions: [],
+    exam: EXAM,
+  },
+  {
+    id: 'analyse',
+    title: 'Analyse 1 (S1)',
+    short: 'Analyse 1',
+    examAt: '2026-12-28T15:45',
+    wave: 1,
+    color: '#f59e0b',
+    lessons: analyseLessons,
+    questions: analyseQuestions,
+    exam: { minutes: 90, count: 14 },
+  },
+  {
+    id: 'web2',
+    title: 'Programmation Web 2',
+    short: 'Web 2',
+    examAt: '2026-12-29T09:00',
+    wave: 2,
+    color: '#10b981',
+    lessons: [],
+    questions: [],
+    exam: EXAM,
+  },
+  {
+    id: 'sdc',
+    title: 'Structures de données en C',
+    short: 'SD en C',
+    examAt: '2026-12-29T10:45',
+    wave: 2,
+    color: '#06b6d4',
+    outOfScope: ['Code des graphes (retiré par le prof)'],
+    lessons: sdcLessons,
+    questions: sdcQuestions,
+    exam: EXAM,
+  },
+  {
+    id: 'progc',
+    title: 'Programmation C (S1)',
+    short: 'Prog C',
+    examAt: '2026-12-31T10:45',
+    wave: 2,
+    color: '#64748b',
+    lessons: [],
+    questions: [],
+    exam: EXAM,
+  },
+  {
+    id: 'ro',
+    title: 'Recherche opérationnelle',
+    short: 'RO',
+    examAt: '2027-01-02T10:00',
+    wave: 3,
+    color: '#ec4899',
+    outOfScope: ['Méthode de séparation (branch & bound)', 'Dijkstra et Bellman', 'Les flots restent au programme'],
+    lessons: [],
+    questions: [],
+    exam: EXAM,
+  },
+  {
+    id: 'proba',
+    title: 'Probabilité et Statistique',
+    short: 'Proba',
+    examAt: '2027-01-02T11:45',
+    wave: 3,
+    color: '#84cc16',
+    outOfScope: ['Lois du Khi-deux, de Student, de Fisher et de Cauchy'],
+    lessons: [],
+    questions: [],
+    exam: EXAM,
+  },
+]
+
+export const byId = (id: string) => modules.find((m) => m.id === id)
+
+export const allQuestions = () => modules.flatMap((m) => m.questions.map((q) => ({ q, mod: m })))
