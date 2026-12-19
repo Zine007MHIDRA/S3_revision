@@ -1,6 +1,7 @@
 import type { ModuleDef } from '../types'
 import { cheatsheet as osSheet } from './os/cheatsheet'
 import { cheatsheet as umlSheet } from './uml/cheatsheet'
+import { figures as umlFigures } from './uml/figures'
 import { cheatsheet as algebreSheet } from './algebre/cheatsheet'
 import { cheatsheet as analyseSheet } from './analyse/cheatsheet'
 import { cheatsheet as web2Sheet } from './web2/cheatsheet'
@@ -57,6 +58,7 @@ export const modules: ModuleDef[] = [
     color: '#8b5cf6',
     lessons: umlLessons,
     cheatsheet: umlSheet,
+    figures: umlFigures,
     questions: umlQuestions,
     exam: { minutes: 120, count: 25 },
   },

@@ -45,6 +45,21 @@ export type Lesson = {
   body: string
 }
 
+export type SheetFigure = {
+  /** Heading the figure is grouped under; figures of a section must be consecutive. */
+  section: string
+  src: string
+  alt: string
+  /** Inline rich text. */
+  caption: string
+}
+
+export type SheetFigures = {
+  title: string
+  credit: string
+  items: SheetFigure[]
+}
+
 export type ModuleDef = {
   id: string
   title: string
@@ -58,6 +73,8 @@ export type ModuleDef = {
   lessons: Lesson[]
   /** One-page printable summary (rich text with `### ` section headings). */
   cheatsheet?: string
+  /** Illustrated pages shown after the cheat sheet. */
+  figures?: SheetFigures
   questions: Question[]
   exam: { minutes: number; count: number }
 }

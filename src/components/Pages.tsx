@@ -3,10 +3,10 @@ import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { allQuestions, byId, modules } from '../content/registry'
 import { isWeak, load, resetAll } from '../lib/storage'
-import type { ModuleDef } from '../types'
+import type { ModuleDef, SheetFigure } from '../types'
 import { ExamRunner } from './ExamRunner'
 import { Practice } from './Practice'
-import { Rich } from './Rich'
+import { Inline, Rich } from './Rich'
 
 const DAY = 86_400_000
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -230,10 +230,11 @@ export function Weak() {
   )
 }
 
-/** One A4 page: dense two-column summary of a module. */
+/** One A4 page: dense two-column summary of a module, then its illustrated pages if it has any. */
 export function Sheet({ mod }: { mod: ModuleDef }) {
   if (!mod.cheatsheet) return null
   return (
+    <>
     <article className="sheet" style={{ ['--accent' as string]: mod.color }}>
       <header className="sheet-head">
         <strong>{mod.short}</strong>
@@ -245,6 +246,41 @@ export function Sheet({ mod }: { mod: ModuleDef }) {
         <Rich text={mod.cheatsheet} />
       </div>
       {mod.outOfScope && <p className="sheet-scope">Hors programme : {mod.outOfScope.join(' · ')}</p>}
+    </article>
+    <FigureSheet mod={mod} />
+    </>
+  )
+}
+
+function FigureSheet({ mod }: { mod: ModuleDef }) {
+  if (!mod.figures) return null
+  const { title, credit, items } = mod.figures
+  const sections = new Map<string, SheetFigure[]>()
+  for (const f of items) sections.set(f.section, [...(sections.get(f.section) ?? []), f])
+  return (
+    <article className="sheet sheet-figures" style={{ ['--accent' as string]: mod.color }}>
+      <header className="sheet-head">
+        <strong>{title}</strong>
+        <span className="no-print">Touche une image pour l'agrandir</span>
+      </header>
+      {[...sections].map(([name, figs]) => (
+        <section key={name}>
+          <h4 className="sheet-h">{name}</h4>
+          <div className="fig-grid">
+            {figs.map((f) => (
+              <figure key={f.src}>
+                <a href={f.src} target="_blank" rel="noreferrer">
+                  <img src={f.src} alt={f.alt} />
+                </a>
+                <figcaption>
+                  <Inline text={f.caption} />
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p className="sheet-scope">{credit}</p>
     </article>
   )
 }
@@ -280,7 +316,7 @@ export function SheetPage() {
   )
 }
 
-/** All sheets, one per page, in exam order. */
+/** All sheets, in exam order. */
 export function AllSheets() {
   const sorted = [...modules].filter((m) => m.cheatsheet).sort((a, b) => a.examAt.localeCompare(b.examAt))
   return (
@@ -288,7 +324,7 @@ export function AllSheets() {
       <div className="toolbar no-print">
         <Link to="/">← Tous les modules</Link>
         <button className="btn primary" onClick={() => window.print()}>
-          Tout imprimer ({sorted.length} pages)
+          Tout imprimer ({sorted.length} fiches)
         </button>
       </div>
       {sorted.map((m) => (

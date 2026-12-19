@@ -669,6 +669,36 @@ details summary {
     break-inside: avoid;
   }
 }
+.fig-grid {
+  display: grid;
+  gap: 12px 16px;
+}
+.fig-grid figure {
+  margin: 0;
+  min-width: 0;
+}
+/* The diagrams are dark lines on white, so keep the white card in dark mode too. */
+.fig-grid a {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+}
+.fig-grid img {
+  display: block;
+  max-width: 100%;
+  max-height: 440px;
+  margin: 0 auto;
+}
+.fig-grid figcaption {
+  margin-top: 4px;
+}
+@media (min-width: 700px) {
+  .fig-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 @page {
   size: A4;
   margin: 9mm;
@@ -693,6 +723,23 @@ details summary {
   .sheet:last-of-type {
     break-after: auto;
     page-break-after: auto;
+  }
+  .fig-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 5mm;
+  }
+  .fig-grid figure {
+    break-inside: avoid;
+  }
+  .fig-grid a {
+    border: 0;
+    padding: 0;
+  }
+  .fig-grid img {
+    max-height: 62mm;
+  }
+  .fig-grid figcaption {
+    font-size: 8.8pt;
   }
   .sheet-body {
     column-count: 2;

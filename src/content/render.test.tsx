@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { Sheet } from '../components/Pages'
 import { Inline, Rich } from '../components/Rich'
 import { modules } from './registry'
 
@@ -54,6 +55,32 @@ describe('cheat sheets', () => {
       expect(visible, `${m.id} raw table rows`).not.toMatch(/\|\s*---/)
     })
   }
+})
+
+describe('sheet figures', () => {
+  const uml = modules.find((m) => m.id === 'uml')!
+  it('illustrates every UML diagram type with a notation and an example', () => {
+    const count = (s: string) => uml.figures!.items.filter((f) => f.section === s).length
+    for (const s of ['Cas d\'utilisation', 'Classes', 'Séquence', 'États-transitions', 'Activités'])
+      expect(count(s), s).toBeGreaterThanOrEqual(2)
+  })
+  it('renders every figure with its image, alt text, caption and the source credit', () => {
+    for (const m of modules.filter((x) => x.figures)) {
+      const out = html(<Sheet mod={m} />)
+      expect((out.match(/<img /g) ?? []).length, m.id).toBe(m.figures!.items.length)
+      for (const f of m.figures!.items) {
+        expect(f.src).toMatch(/\.png$/)
+        expect(f.alt.trim()).not.toBe('')
+        expect(f.caption.trim()).not.toBe('')
+      }
+      expect(out.replace(/<code[\s\S]*?<\/code>/g, ''), `${m.id} raw markers`).not.toContain('*')
+      expect(m.figures!.credit.trim()).not.toBe('')
+      expect(out).toContain('Dibakidi Luzolo')
+    }
+  })
+  it('adds nothing to modules without figures', () => {
+    expect(html(<Sheet mod={modules.find((m) => m.id === 'os')!} />)).not.toContain('sheet-figures')
+  })
 })
 
 describe('Rich lists', () => {
