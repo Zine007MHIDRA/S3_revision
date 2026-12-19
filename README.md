@@ -22,12 +22,21 @@ Types de questions (`src/types.ts`) :
 | `qcm` | `choices`, `answer: number[]` (plusieurs indices = choix multiple) |
 | `code` | `code` avec `___` pour chaque trou, `blanks: string[][]` (réponses acceptées par trou) |
 | `math` | `answer` (expression mathjs), `vars` si la réponse est une fonction, `tol` (tolérance absolue) pour les valeurs lues dans une table |
+| `open` | `solution` (texte riche), `solutionFigure`, `criteria: {text, points}[]` ; exercice à rédiger sur papier, puis à noter soi-même avec le barème (acquis à partir de 70 % des points) |
 
 Texte riche : `$maths$`, `$$maths affichées$$`, `**gras**`, `` `code` ``, listes `- `, tableaux `| a | b |`.
 
+### Sujets d'examen blanc
+
+OS, UML, Web 2, SD en C, RO et Proba ont deux sujets fixes de 90 min sur 20, dans `src/content/<module>/exam.ts`. Ils suivent la forme des vrais examens (nombre d'exercices, types de questions, barème) avec des exercices **originaux**. `exercise(...)` (`src/engine/paper.ts`) recopie l'énoncé sur chaque question, qui apparaît aussi dans Entraînement sous « Type examen ». Le tirage au hasard reste disponible sous « Quiz rapide » et n'utilise pas ces questions.
+
+- Les figures (`img/ex/*.svg`) sont dessinées par `python scripts/draw_figures.py`.
+- `python scripts/verify_exams.py` (après `dump_code.ts`) exécute le code des corrigés : bash, C avec gcc, pages Web dans Chrome, et recalcule les résultats de RO et de Proba.
+- `papers.test.tsx` vérifie que chaque sujet dure 90 min et fait 20 points.
+
 Règles :
 
-- **Contenu original uniquement.** Ce dépôt est public : ni PDF de cours, ni corrigés, ni sujets d'examen copiés. Seule exception : les images de `src/content/uml/img/`, tirées du *Recueil d'exercices sur UML* d'O. Dibakidi Luzolo (ISTA, 2025), créditées dans les onglets Cours et Fiche du module UML ; elles restent la propriété de leurs auteurs.
+- **Contenu original uniquement.** Ce dépôt est public : ni PDF de cours, ni corrigés, ni sujets d'examen copiés. Seule exception : les images `src/content/uml/img/*.png`, tirées du *Recueil d'exercices sur UML* d'O. Dibakidi Luzolo (ISTA, 2025), créditées dans les onglets Cours et Fiche du module UML ; elles restent la propriété de leurs auteurs.
 - Chaque clé de réponse `math` est vérifiée par `npm test` (elle doit s'accepter elle-même). Les clés sont recalculées indépendamment : `python scripts/verify_analyse.py`, `verify_analyse_cours.py`, `verify_algebre.py` (sympy) et `bash scripts/verify_os.sh` (exécute réellement les commandes shell), `python scripts/verify_c.py` (compile et exécute avec gcc chaque question de code C et chaque trace), `python scripts/verify_js.py` (exécute avec Node les questions JavaScript), `python scripts/verify_ro.py` (simplexe exact, Gomory, flots, scipy/sympy) et `python scripts/verify_proba.py` (fractions exactes, scipy.stats) ; pour ces deux derniers, lancer d'abord `npx vite-node scripts/dump_code.ts > scripts/.code_dump.json`. `npm test` vérifie aussi que tout le texte se rend sans erreur LaTeX.
 - Respecter le programme : pas de code des graphes (SD en C) ; Proba sans Khi-deux, Student, Fisher, Cauchy ; RO sans séparation (branch & bound), Dijkstra ni Bellman.
 
@@ -51,3 +60,4 @@ Règles :
 | 1 | OS (64 questions), UML (44), Algèbre 1 (41), Analyse 1 complète (suites, continuité, dérivabilité, DL, courbes : 61 questions) | fait |
 | 2 | SD en C (68 questions), Prog C S1 (55), Web 2 (73) | fait |
 | 3 | RO (69 questions), Proba (93) | fait |
+| 4 | 12 sujets d'examen blanc (OS, UML, Web 2, SD en C, RO, Proba) | fait |

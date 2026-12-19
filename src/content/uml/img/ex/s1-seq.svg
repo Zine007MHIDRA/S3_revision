@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 870" width="960" height="870" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="960" height="870" fill="#fff"/>
+<circle cx="80" cy="24" r="9" fill="#fff" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="80,33 80,56" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="66,41 94,41" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="68,72 80,56 92,72" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="80" y="90" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">Technicien</text>
+<polyline points="80,96 80,856" fill="none" stroke="#1b2230" stroke-width="1" stroke-dasharray="6 4"/>
+<polyline points="330,86 330,856" fill="none" stroke="#1b2230" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="282" y="52" width="96" height="34" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="330" y="74" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">:Système</text>
+<polyline points="530,86 530,856" fill="none" stroke="#1b2230" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="475.8" y="52" width="108.4" height="34" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="530" y="74" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">:Technicien</text>
+<polyline points="690,86 690,856" fill="none" stroke="#1b2230" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="635.8" y="52" width="108.4" height="34" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="690" y="74" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">:Equipement</text>
+<polyline points="860,739 860,856" fill="none" stroke="#1b2230" stroke-width="1" stroke-dasharray="6 4"/>
+<rect x="797.4" y="705" width="125.2" height="34" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="860" y="727" font-size="14" text-anchor="middle" fill="#1b2230" font-weight="700">:Intervention</text>
+<rect x="325" y="122" width="10" height="658" rx="0" fill="#dbe4f5" stroke="#1b2230" stroke-width="1.2"/>
+<rect x="525" y="162" width="10" height="40" rx="0" fill="#dbe4f5" stroke="#1b2230" stroke-width="1.2"/>
+<rect x="685" y="458" width="10" height="40" rx="0" fill="#dbe4f5" stroke="#1b2230" stroke-width="1.2"/>
+<polyline points="80,122 325,122" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="315,127 325,122 315,117" fill="#1b2230" stroke="#1b2230" stroke-width="1.5"/>
+<text x="202.5" y="115" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">saisir(matricule, code)</text>
+<polyline points="335,162 525,162" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="515,167 525,162 515,157" fill="#1b2230" stroke="#1b2230" stroke-width="1.5"/>
+<text x="430" y="155" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">verifier(code)</text>
+<polyline points="525,202 335,202" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="345,197 335,202 345,207" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="430" y="195" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">résultat</text>
+<path d="M20 252h46v14l-10 10h-36z" fill="#eef2fa" stroke="#1b2230"/>
+<text x="38" y="268" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">alt</text>
+<text x="78" y="269" font-size="13" text-anchor="start" fill="#1b2230" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[identifiants incorrects]</text>
+<polyline points="325,300 80,300" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="90,295 80,300 90,305" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="202.5" y="293" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">erreur : contacter le responsable</text>
+<polyline points="20,332 946,332" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="30" y="350" font-size="13" text-anchor="start" fill="#1b2230" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[identifiants corrects]</text>
+<polyline points="325,378 80,378" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="90,373 80,378 90,383" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="202.5" y="371" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">demander le numéro de série</text>
+<polyline points="80,418 325,418" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="315,423 325,418 315,413" fill="#1b2230" stroke="#1b2230" stroke-width="1.5"/>
+<text x="202.5" y="411" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">saisir(numSerie)</text>
+<polyline points="335,458 685,458" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="675,463 685,458 675,453" fill="#1b2230" stroke="#1b2230" stroke-width="1.5"/>
+<text x="510" y="451" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">rechercher(numSerie)</text>
+<polyline points="685,498 335,498" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="345,493 335,498 345,503" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="510" y="491" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">résultat</text>
+<path d="M34 548h46v14l-10 10h-36z" fill="#eef2fa" stroke="#1b2230"/>
+<text x="52" y="564" font-size="13" text-anchor="middle" fill="#1b2230" font-weight="700">alt</text>
+<text x="92" y="565" font-size="13" text-anchor="start" fill="#1b2230" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[équipement introuvable]</text>
+<polyline points="325,596 80,596" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="90,591 80,596 90,601" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="202.5" y="589" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">déclaration impossible</text>
+<polyline points="34,628 932,628" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="44" y="646" font-size="13" text-anchor="start" fill="#1b2230" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[équipement trouvé]</text>
+<polyline points="80,674 325,674" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="315,679 325,674 315,669" fill="#1b2230" stroke="#1b2230" stroke-width="1.5"/>
+<text x="202.5" y="667" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">saisir(description, conclusion)</text>
+<polyline points="335,722 797.4,722" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="787.4,727 797.4,722 787.4,717" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="566.2" y="715" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">«create» (date du jour, description, conclusion)</text>
+<polyline points="325,772 80,772" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="90,767 80,772 90,777" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="202.5" y="765" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">intervention enregistrée</text>
+<rect x="34" y="548" width="898" height="254" rx="0" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="20" y="252" width="926" height="564" rx="0" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+</svg>

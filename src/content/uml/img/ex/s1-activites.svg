@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 960" width="1010" height="960" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1010" height="960" fill="#fff"/>
+<rect x="8" y="8" width="210" height="944" rx="0" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="8" y="8" width="210" height="30" rx="0" fill="#e6ecf8" stroke="#1b2230" stroke-width="1.5"/>
+<text x="113" y="28" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Réceptionniste</text>
+<rect x="218" y="8" width="290" height="944" rx="0" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="218" y="8" width="290" height="30" rx="0" fill="#e6ecf8" stroke="#1b2230" stroke-width="1.5"/>
+<text x="363" y="28" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Technicien</text>
+<rect x="508" y="8" width="494" height="944" rx="0" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="508" y="8" width="494" height="30" rx="0" fill="#e6ecf8" stroke="#1b2230" stroke-width="1.5"/>
+<text x="755" y="28" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Système</text>
+<circle cx="113.0" cy="66" r="10" fill="#1b2230"/>
+<polyline points="113,76 113,95" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="108,85 113,95 118,85" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="28" y="95" width="170" height="58" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="113" y="120.54" font-size="14" text-anchor="middle" fill="#1b2230">Enregistrer</text>
+<text x="113" y="137.54" font-size="14" text-anchor="middle" fill="#1b2230">la demande</text>
+<polyline points="113,153 113,182" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="108,172 113,182 118,172" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="28" y="182" width="170" height="58" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="113" y="207.54" font-size="14" text-anchor="middle" fill="#1b2230">Attribuer</text>
+<text x="113" y="224.54" font-size="14" text-anchor="middle" fill="#1b2230">à un technicien</text>
+<polyline points="198,211 278,211" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="268,216 278,211 268,206" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="278" y="190.5" width="170" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="363" y="216.04" font-size="14" text-anchor="middle" fill="#1b2230">Établir le diagnostic</text>
+<polyline points="363,232 363,262" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="358,252 363,262 368,252" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="278" y="261.5" width="170" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="363" y="287.04" font-size="14" text-anchor="middle" fill="#1b2230">Saisir les conclusions</text>
+<polyline points="363,303 363,334" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="358,324 363,334 368,324" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="363,334 383,350 363,366 343,350" fill="#fff" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="363,366 363,500" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="358,490 363,500 368,490" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="371" y="392" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[pas de pièce à remplacer]</text>
+<rect x="278" y="499.5" width="170" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="363" y="525.04" font-size="14" text-anchor="middle" fill="#1b2230">Réparer</text>
+<polyline points="383,350 625,350" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="615,355 625,350 615,345" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="393" y="343" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[pièce à remplacer]</text>
+<rect x="625" y="329.5" width="190" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="720" y="355.04" font-size="14" text-anchor="middle" fill="#1b2230">Envoyer le devis au client</text>
+<rect x="540" y="388" width="450" height="152" rx="14" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="552" y="406" font-size="12" text-anchor="start" fill="#1b2230" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">attente de la réponse</text>
+<rect x="580" y="423" width="370" height="6" fill="#1b2230"/>
+<polyline points="720,371 720,423" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="715,413 720,423 725,413" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="610,429 610,461" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="605,451 610,461 615,451" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="765,429 765,461" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="760,451 765,461 770,451" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="900,429 900,466" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="895,456 900,466 905,456" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="555,461 665,461 665,519 555,519 571,490" fill="#fdf1d8" stroke="#1b2230" stroke-width="1.5"/>
+<text x="617" y="486.18" font-size="13" text-anchor="middle" fill="#1b2230">Accord</text>
+<text x="617" y="503.18" font-size="13" text-anchor="middle" fill="#1b2230">reçu</text>
+<polygon points="710,461 820,461 820,519 710,519 726,490" fill="#fdf1d8" stroke="#1b2230" stroke-width="1.5"/>
+<text x="772" y="486.18" font-size="13" text-anchor="middle" fill="#1b2230">Refus</text>
+<text x="772" y="503.18" font-size="13" text-anchor="middle" fill="#1b2230">reçu</text>
+<polygon points="886,466 914,466 886,502 914,502" fill="#fdf1d8" stroke="#1b2230" stroke-width="1.5"/>
+<text x="920" y="489" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">après 48 h</text>
+<polyline points="610,519 603,549.5 617,539.5 610,570 610,610 448,610" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="458,605 448,610 458,615" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="278" y="589.5" width="170" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="363" y="615.04" font-size="14" text-anchor="middle" fill="#1b2230">Remplacer la pièce</text>
+<polyline points="900,502 893,551 907,541 900,590" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="896.464,579.393 900,590 906.364,580.808" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="825" y="590.5" width="150" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="900" y="616.04" font-size="14" text-anchor="middle" fill="#1b2230">Annuler le devis</text>
+<polyline points="765,519 758,559.5 772,549.5 765,590 765,684" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="760,674 765,684 770,674" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="765,684 785,700 765,716 745,700" fill="#fff" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="900,632 900,700 785,700" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="795,695 785,700 795,705" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="363,684 383,700 363,716 343,700" fill="#fff" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="363,631 363,684" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="358,674 363,684 368,674" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="278,520 248,520 248,700 343,700" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="333,705 343,700 333,695" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="383,700 745,700" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="735,705 745,700 735,695" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="765,716 765,749" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="760,739 765,749 770,739" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="680" y="749.5" width="170" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="765" y="775.04" font-size="14" text-anchor="middle" fill="#1b2230">Générer la facture</text>
+<polyline points="765,791 765,824" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="760,814 765,824 770,814" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<rect x="680" y="824.5" width="170" height="41" rx="12" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<text x="765" y="850.04" font-size="14" text-anchor="middle" fill="#1b2230">Clôturer le dossier</text>
+<polyline points="765,866 765,905" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="760,895 765,905 770,895" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<circle cx="765" cy="918" r="13" fill="#fff" stroke="#1b2230" stroke-width="2"/><circle cx="765" cy="918" r="8" fill="#1b2230"/>
+</svg>

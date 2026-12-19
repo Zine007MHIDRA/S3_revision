@@ -4,24 +4,39 @@ import type { Question } from '../types'
 import { emptyAnswer, grade, isAnswered, type Answer, type Grade } from '../engine/grade'
 import { record } from '../lib/storage'
 import { AnswerInput } from './AnswerInput'
+import { Context } from './OpenAnswer'
 import { Inline, Rich } from './Rich'
 
-type Saved = { value: Answer; result: Grade | null; showHint: boolean }
+type Saved = { value: Answer; result: Grade | null; showHint: boolean; revealed: boolean }
 /** In-memory cache so an answer survives leaving and re-entering the module (until a full reload). */
 const saved = new Map<string, Saved>()
+
+const KIND: Record<Question['type'], string> = {
+  qcm: 'QCM',
+  code: 'Code à compléter',
+  math: 'Réponse calculée',
+  open: 'Exercice sur papier',
+}
+
+function verdict(q: Question, g: Grade): string {
+  if (q.type === 'open') return `${Math.round(g.ratio * 100)} % des points : ${g.correct ? 'acquis ✔' : 'à refaire ✘'}`
+  return g.correct ? 'Correct ✔' : 'Pas tout à fait ✘'
+}
 
 /** Practice mode: answer, check, see the explanation. Records progress. */
 export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: boolean) => void }) {
   const [value, setValue] = useState<Answer>(() => saved.get(q.id)?.value ?? emptyAnswer(q))
   const [result, setResult] = useState<Grade | null>(() => saved.get(q.id)?.result ?? null)
   const [showHint, setShowHint] = useState(() => saved.get(q.id)?.showHint ?? false)
+  /** Paper exercises: model answer shown. */
+  const [revealed, setRevealed] = useState(() => saved.get(q.id)?.revealed ?? false)
 
   useEffect(() => {
-    saved.set(q.id, { value, result, showHint })
-  }, [q.id, value, result, showHint])
+    saved.set(q.id, { value, result, showHint, revealed })
+  }, [q.id, value, result, showHint, revealed])
 
   function check() {
-    if (result || !isAnswered(q, value)) return
+    if (result || (q.type !== 'open' && !isAnswered(q, value))) return
     const g = grade(q, value)
     setResult(g)
     record(q.id, g.correct)
@@ -31,6 +46,7 @@ export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: b
   function retry() {
     setValue(emptyAnswer(q))
     setResult(null)
+    setRevealed(false)
   }
 
   return (
@@ -41,10 +57,15 @@ export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: b
     >
       <div className="q-head">
         <span className="chip">{q.topic}</span>
-        <span className="chip ghost">{q.type === 'qcm' ? 'QCM' : q.type === 'code' ? 'Code à compléter' : 'Réponse calculée'}</span>
+        <span className="chip ghost">{KIND[q.type]}</span>
       </div>
+      <Context text={q.context} figure={q.contextFigure} />
       <Rich text={q.prompt} />
-      <AnswerInput q={q} value={value} onChange={setValue} disabled={!!result} result={result} onSubmit={check} />
+      {q.type === 'open' && !revealed ? (
+        <p className="hint">Rédige ta réponse sur papier avant d'ouvrir le corrigé.</p>
+      ) : (
+        <AnswerInput q={q} value={value} onChange={setValue} disabled={!!result} result={result} onSubmit={check} />
+      )}
       {q.type === 'math' && q.hint && !result && (
         <p className="hint">
           {showHint ? (
@@ -57,9 +78,13 @@ export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: b
         </p>
       )}
       <div className="actions">
-        {!result ? (
-          <button className="btn primary" onClick={check} disabled={!isAnswered(q, value)}>
-            Vérifier
+        {q.type === 'open' && !revealed ? (
+          <button className="btn primary" onClick={() => setRevealed(true)}>
+            Voir le corrigé et le barème
+          </button>
+        ) : !result ? (
+          <button className="btn primary" onClick={check} disabled={q.type !== 'open' && !isAnswered(q, value)}>
+            {q.type === 'open' ? 'Valider mes points' : 'Vérifier'}
           </button>
         ) : (
           <button className="btn" onClick={retry}>
@@ -75,7 +100,7 @@ export function QuestionCard({ q, onChecked }: { q: Question; onChecked?: (ok: b
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.15 }}
         >
-          <strong>{result.correct ? 'Correct ✔' : 'Pas tout à fait ✘'}</strong>
+          <strong>{verdict(q, result)}</strong>
           {!result.correct && q.type === 'math' && (
             <p>
               Réponse attendue : <code>{q.answer}</code>

@@ -1,4 +1,11 @@
 import type { ModuleDef } from '../types'
+import { paperQuestions } from '../engine/paper'
+import { papers as osPapers } from './os/exam'
+import { papers as umlPapers } from './uml/exam'
+import { papers as probaPapers } from './proba/exam'
+import { papers as roPapers } from './ro/exam'
+import { papers as sdcPapers } from './sdc/exam'
+import { papers as web2Papers } from './web2/exam'
 import { cheatsheet as osSheet } from './os/cheatsheet'
 import { cheatsheet as umlSheet } from './uml/cheatsheet'
 import { figures as umlFigures } from './uml/figures'
@@ -30,8 +37,6 @@ import { questions as probaQuestions } from './proba/questions'
 import { lessons as sdcLessons } from './sdc/lessons'
 import { questions as sdcQuestions } from './sdc/questions'
 
-const EXAM = { minutes: 90, count: 12 }
-
 /**
  * All nine modules are live (OS, UML, Algèbre 1, Analyse 1, Web 2, SD en C,
  * Prog C, RO, Proba).
@@ -46,7 +51,8 @@ export const modules: ModuleDef[] = [
     color: '#0ea5e9',
     lessons: osLessons,
     cheatsheet: osSheet,
-    questions: osQuestions,
+    questions: [...osQuestions, ...paperQuestions(osPapers)],
+    papers: osPapers,
     exam: { minutes: 90, count: 25 },
   },
   {
@@ -59,8 +65,9 @@ export const modules: ModuleDef[] = [
     lessons: umlLessons,
     cheatsheet: umlSheet,
     figures: umlFigures,
-    questions: umlQuestions,
-    exam: { minutes: 120, count: 25 },
+    questions: [...umlQuestions, ...paperQuestions(umlPapers)],
+    papers: umlPapers,
+    exam: { minutes: 90, count: 25 },
   },
   {
     id: 'algebre',
@@ -95,7 +102,8 @@ export const modules: ModuleDef[] = [
     color: '#10b981',
     lessons: web2Lessons,
     cheatsheet: web2Sheet,
-    questions: web2Questions,
+    questions: [...web2Questions, ...paperQuestions(web2Papers)],
+    papers: web2Papers,
     exam: { minutes: 90, count: 20 },
   },
   {
@@ -108,7 +116,8 @@ export const modules: ModuleDef[] = [
     outOfScope: ['Code des graphes (retiré par le prof)'],
     lessons: sdcLessons,
     cheatsheet: sdcSheet,
-    questions: sdcQuestions,
+    questions: [...sdcQuestions, ...paperQuestions(sdcPapers)],
+    papers: sdcPapers,
     exam: { minutes: 90, count: 20 },
   },
   {
@@ -133,7 +142,8 @@ export const modules: ModuleDef[] = [
     outOfScope: ['Méthode de séparation (branch & bound)', 'Dijkstra et Bellman', 'Les flots restent au programme'],
     lessons: roLessons,
     cheatsheet: roSheet,
-    questions: roQuestions,
+    questions: [...roQuestions, ...paperQuestions(roPapers)],
+    papers: roPapers,
     exam: { minutes: 90, count: 14 },
   },
   {
@@ -146,7 +156,8 @@ export const modules: ModuleDef[] = [
     outOfScope: ['Lois du Khi-deux, de Student, de Fisher et de Cauchy'],
     lessons: probaLessons,
     cheatsheet: probaSheet,
-    questions: probaQuestions,
+    questions: [...probaQuestions, ...paperQuestions(probaPapers)],
+    papers: probaPapers,
     exam: { minutes: 90, count: 20 },
   },
 ]

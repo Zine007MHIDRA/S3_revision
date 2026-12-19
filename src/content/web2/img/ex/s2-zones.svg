@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="560" height="340" fill="#fff"/>
+<rect x="110" y="50" width="400" height="260" rx="0" fill="#fff" stroke="#1b2230" stroke-width="1.5"/>
+<circle cx="250" cy="140" r="70" fill="tomato"/>
+<circle cx="370" cy="140" r="70" fill="gold"/>
+<circle cx="310" cy="220" r="70" fill="skyblue"/>
+<rect x="270" y="150" width="80" height="40" rx="10" fill="#fff"/>
+<text x="310" y="175" font-size="16" text-anchor="middle" fill="#1b2230">UML</text>
+<polyline points="90,70 300,70" fill="none" stroke="#8a93a5" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="84" y="75" font-size="13" text-anchor="end" fill="#1b2230">top 20</text>
+<polyline points="90,150 270,150" fill="none" stroke="#8a93a5" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="84" y="155" font-size="13" text-anchor="end" fill="#1b2230">top 100</text>
+<polyline points="180,38 180,140" fill="none" stroke="#8a93a5" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="180" y="34" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">70</text>
+<polyline points="240,22 240,220" fill="none" stroke="#8a93a5" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="240" y="18" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">130</text>
+<polyline points="270,38 270,150" fill="none" stroke="#8a93a5" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="270" y="34" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">160</text>
+<polyline points="300,22 300,140" fill="none" stroke="#8a93a5" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="300" y="18" font-size="13" text-anchor="middle" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">190</text>
+<text x="84" y="34" font-size="13" text-anchor="end" fill="#1b2230">left</text>
+<text x="310" y="330" font-size="13" text-anchor="middle" fill="#1b2230">Étiquette : 80 × 40 px, coins arrondis de 10 px</text>
+</svg>

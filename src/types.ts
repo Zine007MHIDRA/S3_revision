@@ -5,7 +5,12 @@ export type QBase = {
   /** Rich text: **bold**, `code`, $inline math$, $$display math$$. */
   prompt: string
   explain: string
+  /** Shared statement of the exam exercise the question belongs to, shown above the prompt. */
+  context?: string
+  contextFigure?: Figure
 }
+
+export type Figure = { src: string; alt: string }
 
 export type QCM = QBase & {
   type: 'qcm'
@@ -37,7 +42,35 @@ export type MathQ = QBase & {
   hint?: string
 }
 
-export type Question = QCM | CodeQ | MathQ
+/** Worked on paper, then self-marked against a model answer. */
+export type OpenQ = QBase & {
+  type: 'open'
+  /** Rich text, revealed only once the work is done. */
+  solution: string
+  solutionFigure?: Figure
+  criteria: { text: string; points: number }[]
+}
+
+export type Question = QCM | CodeQ | MathQ | OpenQ
+
+export type PaperItem = { q: Question; points: number }
+
+export type Exercise = {
+  title: string
+  intro?: string
+  figure?: Figure
+  items: PaperItem[]
+}
+
+/** A fixed mock exam marked out of 20, built like the module's real papers. */
+export type Paper = {
+  id: string
+  title: string
+  /** What the paper trains, in one line. */
+  summary: string
+  minutes: number
+  exercises: Exercise[]
+}
 
 export type Lesson = {
   id: string
@@ -78,6 +111,8 @@ export type ModuleDef = {
   /** Illustrated pages shown after the cheat sheet. */
   figures?: SheetFigures
   questions: Question[]
+  /** Fixed mock papers; their questions are also part of `questions`. */
+  papers?: Paper[]
   exam: { minutes: number; count: number }
 }
 
@@ -93,6 +128,8 @@ export type Attempt = {
 
 export type ExamRecord = {
   moduleId: string
+  /** Title of the fixed paper; absent for a random quiz. */
+  paper?: string
   score: number
   total: number
   at: number

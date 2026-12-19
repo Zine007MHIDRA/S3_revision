@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 800" width="1120" height="800" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<rect width="1120" height="800" fill="#fff"/>
+<rect x="60" y="20" width="190" height="90" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="60,64 250,64" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="155" y="36" font-size="12" text-anchor="middle" fill="#1b2230">{abstract}</text>
+<text x="155" y="55" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700" font-style="italic">Employe</text>
+<text x="68" y="83" font-size="13" text-anchor="start" fill="#1b2230">- matricule : int</text>
+<text x="68" y="101" font-size="13" text-anchor="start" fill="#1b2230">- nom : String</text>
+<rect x="20" y="220" width="160" height="56" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="20,248 180,248" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="100" y="239" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Veterinaire</text>
+<text x="28" y="267" font-size="13" text-anchor="start" fill="#1b2230">- specialite : String</text>
+<rect x="205" y="220" width="175" height="56" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="205,248 380,248" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="292.5" y="239" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Assistant</text>
+<text x="213" y="267" font-size="13" text-anchor="start" fill="#1b2230">- dateEmbauche : Date</text>
+<rect x="470" y="200" width="215" height="110" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="470,228 685,228" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="577.5" y="219" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">RendezVous</text>
+<text x="478" y="247" font-size="13" text-anchor="start" fill="#1b2230">- date : Date</text>
+<text x="478" y="265" font-size="13" text-anchor="start" fill="#1b2230">- heure : Time</text>
+<text x="478" y="283" font-size="13" text-anchor="start" fill="#1b2230">- motif : String</text>
+<text x="478" y="301" font-size="13" text-anchor="start" fill="#1b2230">- statut : StatutRdv</text>
+<rect x="900" y="200" width="200" height="110" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="900,228 1100,228" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="1000" y="219" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Animal</text>
+<text x="908" y="247" font-size="13" text-anchor="start" fill="#1b2230">- nom : String</text>
+<text x="908" y="265" font-size="13" text-anchor="start" fill="#1b2230">- espece : String</text>
+<text x="908" y="283" font-size="13" text-anchor="start" fill="#1b2230">- dateNaissance : Date</text>
+<text x="908" y="301" font-size="13" text-anchor="start" fill="#1b2230">- poids : double</text>
+<rect x="900" y="20" width="200" height="92" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="900,48 1100,48" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="1000" y="39" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Proprietaire</text>
+<text x="908" y="67" font-size="13" text-anchor="start" fill="#1b2230">- nom : String</text>
+<text x="908" y="85" font-size="13" text-anchor="start" fill="#1b2230">- telephone : String</text>
+<text x="908" y="103" font-size="13" text-anchor="start" fill="#1b2230">- courriel : String</text>
+<rect x="470" y="410" width="215" height="74" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="470,438 685,438" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="577.5" y="429" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Consultation</text>
+<text x="478" y="457" font-size="13" text-anchor="start" fill="#1b2230">- diagnostic : String</text>
+<text x="478" y="475" font-size="13" text-anchor="start" fill="#1b2230">- tarif : double</text>
+<rect x="880" y="410" width="220" height="110" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="880,438 1100,438" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="990" y="429" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Facture</text>
+<text x="888" y="457" font-size="13" text-anchor="start" fill="#1b2230">- numero : int</text>
+<text x="888" y="475" font-size="13" text-anchor="start" fill="#1b2230">- date : Date</text>
+<text x="888" y="493" font-size="13" text-anchor="start" fill="#1b2230">- montantTotal : double</text>
+<text x="888" y="511" font-size="13" text-anchor="start" fill="#1b2230">- modePaiement : ModePaiement</text>
+<rect x="470" y="570" width="215" height="74" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="470,598 685,598" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="577.5" y="589" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Ordonnance</text>
+<text x="478" y="617" font-size="13" text-anchor="start" fill="#1b2230">- date : Date</text>
+<text x="478" y="635" font-size="13" text-anchor="start" fill="#1b2230">- dureeJours : int</text>
+<rect x="900" y="590" width="200" height="74" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="900,618 1100,618" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="1000" y="609" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Medicament</text>
+<text x="908" y="637" font-size="13" text-anchor="start" fill="#1b2230">- code : String</text>
+<text x="908" y="655" font-size="13" text-anchor="start" fill="#1b2230">- libelle : String</text>
+<rect x="690" y="700" width="190" height="74" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="690,728 880,728" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="785" y="719" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">Prescription</text>
+<text x="698" y="747" font-size="13" text-anchor="start" fill="#1b2230">- posologie : String</text>
+<text x="698" y="765" font-size="13" text-anchor="start" fill="#1b2230">- quantite : int</text>
+<rect x="30" y="470" width="150" height="108" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="30,514 180,514" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="105" y="486" font-size="12" text-anchor="middle" fill="#1b2230">«enumeration»</text>
+<text x="105" y="505" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">StatutRdv</text>
+<text x="38" y="533" font-size="13" text-anchor="start" fill="#1b2230">PLANIFIE</text>
+<text x="38" y="551" font-size="13" text-anchor="start" fill="#1b2230">HONORE</text>
+<text x="38" y="569" font-size="13" text-anchor="start" fill="#1b2230">ANNULE</text>
+<rect x="210" y="470" width="150" height="108" rx="0" fill="#f6f8fc" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="210,514 360,514" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="285" y="486" font-size="12" text-anchor="middle" fill="#1b2230">«enumeration»</text>
+<text x="285" y="505" font-size="15" text-anchor="middle" fill="#1b2230" font-weight="700">ModePaiement</text>
+<text x="218" y="533" font-size="13" text-anchor="start" fill="#1b2230">ESPECES</text>
+<text x="218" y="551" font-size="13" text-anchor="start" fill="#1b2230">CARTE</text>
+<text x="218" y="569" font-size="13" text-anchor="start" fill="#1b2230">CHEQUE</text>
+<path d="M30 640h318l12 12v36h-330z" fill="#fff8dc" stroke="#1b2230"/>
+<text x="38" y="660" font-size="12.5" text-anchor="start" fill="#1b2230">Contrainte : un vétérinaire ne peut pas avoir</text>
+<text x="38" y="677" font-size="12.5" text-anchor="start" fill="#1b2230">deux rendez-vous sur le même créneau</text>
+<path d="M470 60h318l12 12v36h-330z" fill="#fff8dc" stroke="#1b2230"/>
+<text x="478" y="80" font-size="12.5" text-anchor="start" fill="#1b2230">Contrainte : une consultation existe seulement</text>
+<text x="478" y="97" font-size="12.5" text-anchor="start" fill="#1b2230">si le rendez-vous est HONORE</text>
+<polyline points="155,124 155,180 100,180 100,220" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="155,110 146,124 164,124" fill="#fff" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="155,180 290,180 290,220" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polyline points="100,276 100,345 530,345 530,310" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="107" y="292" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="537" y="326" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="300" y="339" font-size="13" text-anchor="middle" fill="#1b2230" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">assure</text>
+<polyline points="380,250 470,250" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="386" y="244" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="464" y="244" font-size="13" text-anchor="end" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="425" y="270" font-size="13" text-anchor="middle" fill="#1b2230" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">enregistre</text>
+<polyline points="685,250 900,250" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="691" y="244" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="894" y="244" font-size="13" text-anchor="end" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="792.5" y="243" font-size="13" text-anchor="middle" fill="#1b2230" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">concerne</text>
+<polyline points="1000,112 1000,200" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="1007" y="128" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="1007" y="194" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<text x="960" y="165" font-size="13" text-anchor="middle" fill="#1b2230" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">possède</text>
+<polyline points="620,310 620,410" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="627" y="326" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="627" y="404" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">0..1</text>
+<text x="672" y="372" font-size="13" text-anchor="middle" fill="#1b2230" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">donne lieu à</text>
+<polyline points="685,450 880,450" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="691" y="444" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="874" y="444" font-size="13" text-anchor="end" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="782.5" y="443" font-size="13" text-anchor="middle" fill="#1b2230" font-style="italic" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">facturée par</text>
+<polyline points="577.5,502 577.5,570" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<polygon points="577.5,484 571.5,493 577.5,502 583.5,493" fill="#1b2230" stroke="#1b2230" stroke-width="1.5"/>
+<text x="584.5" y="518" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1</text>
+<text x="584.5" y="564" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">0..1</text>
+<polyline points="685,615 900,615" fill="none" stroke="#1b2230" stroke-width="1.5"/>
+<text x="691" y="609" font-size="13" text-anchor="start" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">0..*</text>
+<text x="894" y="609" font-size="13" text-anchor="end" fill="#1b2230" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1..*</text>
+<polyline points="785,615 785,700" fill="none" stroke="#1b2230" stroke-width="1.5" stroke-dasharray="6 4"/>
+</svg>

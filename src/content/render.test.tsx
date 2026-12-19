@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Cours, Sheet } from '../components/Pages'
 import { Inline, Rich } from '../components/Rich'
+import { PAPER_TOPIC } from '../engine/paper'
 import { modules } from './registry'
 
 /** KaTeX is run with throwOnError:false, so a LaTeX typo shows up as a `katex-error` span. */
@@ -22,9 +23,15 @@ describe('every text renders without LaTeX errors', () => {
         const texts = [q.prompt, q.explain]
         if (q.type === 'qcm') texts.push(...q.choices)
         if (q.type === 'math' && q.hint) texts.push(q.hint)
+        if (q.context) texts.push(q.context)
+        if (q.type === 'open') texts.push(q.solution, ...q.criteria.map((c) => c.text))
         for (const t of texts) {
           const out = t.includes('\n') || t.length > 120 ? html(<Rich text={t} />) : html(<Inline text={t} />)
           expect(out, `${q.id}: ${t.slice(0, 60)}`).not.toContain('katex-error')
+          if (q.topic === PAPER_TOPIC) {
+            const visible = out.replace(/<(code|pre)[\s\S]*?<\/\1>/g, '')
+            expect(visible, `${q.id}: ${t.slice(0, 60)}`).not.toMatch(/\*\*|\|\s*---|`|^#/)
+          }
         }
       }
     })
@@ -100,6 +107,11 @@ describe('Rich lists', () => {
     expect((out.match(/<ol>/g) ?? []).length).toBe(1)
     expect((out.match(/<ul>/g) ?? []).length).toBe(1)
     expect(out).toContain('<li>puce a</li>')
+  })
+  it('keeps the numbering of an interrupted list', () => {
+    const out = html(<Rich text={'1. un\n\nune formule\n\n2. deux'} />)
+    expect(out).toContain('<ol><li>un</li></ol>')
+    expect(out).toContain('<ol start="2"><li>deux</li></ol>')
   })
   it('renders ### as a heading and keeps math intact', () => {
     const out = html(<Rich text={'### Hyperplan $a_1x_1$\ntexte'} />)

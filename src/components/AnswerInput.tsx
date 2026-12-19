@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import type { Question } from '../types'
 import type { Answer, Grade } from '../engine/grade'
+import { Checklist } from './OpenAnswer'
 import { Inline } from './Rich'
 
 type Props = {
@@ -46,6 +47,8 @@ export function AnswerInput({ q, value, onChange, disabled, result, onSubmit }: 
       </div>
     )
   }
+
+  if (q.type === 'open') return <Checklist q={q} value={value as number[]} onChange={onChange} disabled={disabled} />
 
   if (q.type === 'code') {
     const vals = value as string[]

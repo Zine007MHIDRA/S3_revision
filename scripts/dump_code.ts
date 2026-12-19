@@ -12,6 +12,9 @@ const out = modules.flatMap((m) =>
     blanks: q.type === 'code' ? q.blanks : undefined,
     answer: q.type === 'qcm' ? q.answer : q.type === 'math' ? q.answer : undefined,
     choices: q.type === 'qcm' ? q.choices : undefined,
+    prompt: q.type === 'open' ? q.prompt : undefined,
+    context: q.context,
+    solution: q.type === 'open' ? q.solution : undefined,
   })),
 )
 process.stdout.write(JSON.stringify(out))

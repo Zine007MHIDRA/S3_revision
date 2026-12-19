@@ -143,8 +143,10 @@ export function Rich({ text }: { text: string }) {
         } else break
       }
       const Tag = ordered ? 'ol' : 'ul'
+      // a numbered list interrupted by a table or a formula goes on where it stopped
+      const first = parseInt(trimmed, 10)
       out.push(
-        <Tag key={key++}>
+        <Tag key={key++} {...(ordered && first > 1 ? { start: first } : {})}>
           {items.map((it, j) => (
             <li key={j}>
               <Inline text={it.text} />

@@ -28,7 +28,7 @@ export type PlanDay = {
 /** Exam windows from the timetable (start, end). Starts must equal `examAt` in the registry. */
 export const EXAM_WINDOWS: Record<string, { date: string; start: string; end: string }> = {
   os: { date: '2026-12-25', start: '09:00', end: '10:30' },
-  uml: { date: '2026-12-25', start: '10:45', end: '12:45' },
+  uml: { date: '2026-12-25', start: '10:45', end: '12:15' },
   algebre: { date: '2026-12-28', start: '14:00', end: '15:30' },
   analyse: { date: '2026-12-28', start: '15:45', end: '17:15' },
   web2: { date: '2026-12-29', start: '09:00', end: '10:30' },
@@ -71,7 +71,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1218-1', start: '09:00', end: '12:00', moduleId: 'os', tab: 'pratique',
         title: 'OS : scripts, tests, boucles, fonctions, tableaux',
-        detail: 'Leçons 9 et 10, puis tout l\'Entraînement OS (64 questions). Écris les scripts sur papier avant de vérifier.',
+        detail: 'Leçons 9 et 10, puis tout l\'Entraînement OS. Écris les scripts sur papier avant de vérifier.',
       },
       {
         id: 'd1218-2', start: '14:00', end: '17:00', moduleId: 'uml', tab: 'cours',
@@ -97,7 +97,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1219-2', start: '14:00', end: '17:00', moduleId: 'uml', tab: 'examen',
         title: 'UML : examen blanc chronométré',
-        detail: '2 h chronométrées, puis corrige tout. Vise 14/20.',
+        detail: 'Sujet 1 en 90 min sur papier (séquence, classes, activités), puis coche le barème du corrigé. Vise 14/20.',
       },
       {
         id: 'd1219-3', start: '18:00', end: '21:00', moduleId: 'analyse', tab: 'cours',
@@ -186,12 +186,12 @@ export const plan: PlanDay[] = [
       {
         id: 'd1223-3', start: '18:00', end: '19:45', moduleId: 'os', tab: 'examen',
         title: 'OS : examen blanc (90 min)',
-        detail: 'Chronométré, puis corrige. Note ce que tu rates : demain tu ne revois que ça.',
+        detail: 'Sujet 1 chronométré, puis corrige. Note ce que tu rates : demain tu ne revois que ça.',
       },
       {
         id: 'd1223-4', start: '19:45', end: '21:45', moduleId: 'uml', tab: 'examen',
-        title: 'UML : deuxième examen blanc (2 h)',
-        detail: 'Même règle : 14/20 ou plus, sinon corrige les thèmes ratés demain matin.',
+        title: 'UML : deuxième examen blanc (90 min)',
+        detail: 'Sujet 2, même règle : 14/20 ou plus, sinon corrige les thèmes ratés demain matin.',
       },
     ],
   },
@@ -269,7 +269,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1227-2', start: '14:00', end: '16:30', moduleId: 'algebre', tab: 'examen',
         title: 'Algèbre : examen blanc (90 min) et corrections',
-        detail: 'Même règle : 14/20 ou plus, sinon deuxième essai.',
+        detail: 'Sujet 2, même règle : 14/20 ou plus, sinon deuxième essai.',
       },
       {
         id: 'd1227-3', start: '18:00', end: '19:15', moduleId: 'analyse', tab: 'fiche',
@@ -351,7 +351,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1230-2', start: '14:00', end: '17:00', moduleId: 'proba', tab: 'pratique',
         title: 'Proba : Entraînement complet puis examen blanc',
-        detail: 'Passe les 93 questions (lois usuelles, Bayes, approximations normales), puis un examen blanc.',
+        detail: 'Passe toutes les questions (lois usuelles, Bayes, approximations normales), puis un examen blanc.',
       },
       {
         id: 'd1230-3', start: '18:00', end: '21:00', moduleId: 'ro', tab: 'cours',

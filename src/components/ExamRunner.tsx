@@ -1,10 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ModuleDef, Question } from '../types'
+import { useMemo, useRef, useState } from 'react'
+import type { ModuleDef, Paper, Question } from '../types'
 import { buildExam, formatClock } from '../engine/exam'
 import { emptyAnswer, grade, isAnswered, type Answer } from '../engine/grade'
+import { exercisePoints, fmtPoints, paperQuestions } from '../engine/paper'
 import { record, recordExam, load } from '../lib/storage'
 import { AnswerInput } from './AnswerInput'
-import { Inline, Rich } from './Rich'
+import { Expected } from './Expected'
+import { PaperRunner } from './PaperRunner'
+import { Rich } from './Rich'
+import { useCountdown } from './useCountdown'
 
 type Phase = 'intro' | 'run' | 'done'
 
@@ -13,25 +17,25 @@ export function ExamRunner({ mod }: { mod: ModuleDef }) {
   const [paper, setPaper] = useState<Question[]>([])
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const [cur, setCur] = useState(0)
-  const [left, setLeft] = useState(mod.exam.minutes * 60)
-  const startedAt = useRef(0)
+  /** Fixed paper being taken. */
+  const [fixed, setFixed] = useState<Paper | null>(null)
   const submitted = useRef(false)
-  // The timer callback outlives renders, so it must read the latest paper and answers from refs.
-  const paperRef = useRef<Question[]>([])
-  const answersRef = useRef<Record<string, Answer>>({})
-  paperRef.current = paper
-  answersRef.current = answers
+  const { left, elapsed } = useCountdown(phase === 'run', mod.exam.minutes * 60, () => submit())
 
-  const total = Math.min(mod.exam.count, mod.questions.length)
-  const history = useMemo(() => load().exams.filter((e) => e.moduleId === mod.id).slice(-5).reverse(), [mod.id, phase])
+  // Exam-paper exercises stay out of the random draw: they would spoil the fixed papers.
+  const pool = useMemo(() => {
+    const reserved = new Set(paperQuestions(mod.papers ?? []).map((q) => q.id))
+    return mod.questions.filter((q) => !reserved.has(q.id))
+  }, [mod])
+  const papers = mod.papers ?? []
+  const total = Math.min(mod.exam.count, pool.length)
+  const history = useMemo(() => load().exams.filter((e) => e.moduleId === mod.id).slice(-5).reverse(), [mod.id, phase, fixed])
 
   function start() {
-    const qs = buildExam(mod.questions, mod.exam.count)
+    const qs = buildExam(pool, mod.exam.count)
     setPaper(qs)
     setAnswers(Object.fromEntries(qs.map((q) => [q.id, emptyAnswer(q)])))
     setCur(0)
-    setLeft(mod.exam.minutes * 60)
-    startedAt.current = Date.now()
     submitted.current = false
     setPhase('run')
   }
@@ -40,65 +44,87 @@ export function ExamRunner({ mod }: { mod: ModuleDef }) {
     if (submitted.current) return
     submitted.current = true
     let score = 0
-    for (const q of paperRef.current) {
-      const g = grade(q, answersRef.current[q.id])
+    for (const q of paper) {
+      const g = grade(q, answers[q.id])
       if (g.correct) score++
       record(q.id, g.correct)
     }
     recordExam({
       moduleId: mod.id,
       score,
-      total: paperRef.current.length,
+      total: paper.length,
       at: Date.now(),
-      seconds: Math.round((Date.now() - startedAt.current) / 1000),
+      seconds: elapsed(),
     })
     setPhase('done')
   }
 
-  useEffect(() => {
-    if (phase !== 'run') return
-    const id = window.setInterval(() => {
-      const remaining = mod.exam.minutes * 60 - Math.floor((Date.now() - startedAt.current) / 1000)
-      setLeft(remaining)
-      if (remaining <= 0) {
-        window.clearInterval(id)
-        submit()
-      }
-    }, 500)
-    return () => window.clearInterval(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase])
-
   if (mod.questions.length === 0)
     return <p className="empty">L'examen blanc sera disponible quand les questions de ce module seront ajoutées.</p>
+
+  if (fixed) return <PaperRunner mod={mod} paper={fixed} onExit={() => setFixed(null)} />
 
   if (phase === 'intro')
     return (
       <section className="card">
         <h3>Examen blanc : {mod.short}</h3>
         <p>
-          {total} questions tirées au hasard, <strong>{mod.exam.minutes} minutes</strong>. Pas de correction pendant l'épreuve :
-          tout est corrigé à la fin. Prends papier et stylo, comme le jour J.
+          {papers.length > 0
+            ? 'Les sujets ont la forme des vrais examens : exercices à rédiger sur papier, barème sur 20. '
+            : `${total} questions tirées au hasard, ${mod.exam.minutes} minutes. `}
+          Pas de correction pendant l'épreuve : tout est corrigé à la fin. Prends papier et stylo, comme le jour J.
         </p>
+        {papers.length > 0 && (
+          <div className="paper-list">
+            {papers.map((p) => (
+              <div key={p.id} className="paper-option">
+                <strong>{p.title}</strong>
+                <span className="chip">{p.minutes} min · 20 points</span>
+                <p>{p.summary}</p>
+                <ul>
+                  {p.exercises.map((e, i) => (
+                    <li key={i}>
+                      {e.title} ({fmtPoints(exercisePoints(e))} pts)
+                    </li>
+                  ))}
+                </ul>
+                <button className="btn primary" onClick={() => setFixed(p)}>
+                  Commencer le {p.title.toLowerCase()}
+                </button>
+              </div>
+            ))}
+            <div className="paper-option">
+              <strong>Quiz rapide</strong>
+              <span className="chip ghost">{mod.exam.minutes} min max</span>
+              <p>{total} questions tirées au hasard dans tout le module, corrigées automatiquement.</p>
+              <button className="btn" onClick={start}>
+                Commencer le quiz
+              </button>
+            </div>
+          </div>
+        )}
         {history.length > 0 && (
           <>
             <h4>Derniers essais</h4>
             <ul className="history">
               {history.map((e, i) => (
                 <li key={i}>
-                  {new Date(e.at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })} :{' '}
+                  {new Date(e.at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
+                  {papers.length > 0 && `, ${e.paper ?? 'Quiz'}`} :{' '}
                   <strong>
-                    {e.score}/{e.total}
-                  </strong>{' '}
-                  ({Math.round((e.score / e.total) * 20)}/20) en {formatClock(e.seconds)}
+                    {fmtPoints(e.score)}/{e.total}
+                  </strong>
+                  {e.total !== 20 && ` (${Math.round((e.score / e.total) * 20)}/20)`} en {formatClock(e.seconds)}
                 </li>
               ))}
             </ul>
           </>
         )}
-        <button className="btn primary" onClick={start}>
-          Commencer
-        </button>
+        {papers.length === 0 && (
+          <button className="btn primary" onClick={start}>
+            Commencer
+          </button>
+        )}
       </section>
     )
 
@@ -164,8 +190,13 @@ export function ExamRunner({ mod }: { mod: ModuleDef }) {
         </p>
         <p>{mark >= 14 ? 'Au-dessus de ton objectif de 14. Continue comme ça.' : 'Sous 14 : refais les questions ratées dans « Points faibles ».'}</p>
         <button className="btn primary" onClick={start}>
-          Refaire un examen
+          {papers.length > 0 ? 'Refaire un quiz' : 'Refaire un examen'}
         </button>
+        {papers.length > 0 && (
+          <button className="btn" onClick={() => setPhase('intro')}>
+            Retour aux sujets
+          </button>
+        )}
       </div>
       {results.map(({ q, g }, i) => (
         <article key={q.id} className={['card', 'question', g.correct ? 'ok-card' : 'ko-card'].join(' ')}>
@@ -176,16 +207,7 @@ export function ExamRunner({ mod }: { mod: ModuleDef }) {
           </div>
           <Rich text={q.prompt} />
           <AnswerInput q={q} value={answers[q.id]} onChange={() => {}} disabled result={g} />
-          {!g.correct && q.type === 'math' && (
-            <p>
-              Attendu : <code>{q.answer}</code>
-            </p>
-          )}
-          {!g.correct && q.type === 'code' && (
-            <p>
-              Attendu : <Inline text={q.blanks.map((b) => '`' + b[0] + '`').join(' · ')} />
-            </p>
-          )}
+          {!g.correct && <Expected q={q} />}
           <details>
             <summary>Explication</summary>
             <Rich text={q.explain} />
