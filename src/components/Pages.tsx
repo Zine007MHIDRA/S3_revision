@@ -190,7 +190,7 @@ function ModuleView({ id }: { id: string }) {
   )
 }
 
-function Cours({ mod }: { mod: ModuleDef }) {
+export function Cours({ mod }: { mod: ModuleDef }) {
   if (mod.lessons.length === 0) return <p className="empty">Le cours de ce module arrive bientôt (vague {mod.wave}).</p>
   return (
     <section>
@@ -199,12 +199,22 @@ function Cours({ mod }: { mod: ModuleDef }) {
           Imprimer la fiche
         </button>
       </div>
-      {mod.lessons.map((l) => (
-        <article key={l.id} className="card lesson" id={l.id}>
-          <h3>{l.title}</h3>
-          <Rich text={l.body} />
-        </article>
-      ))}
+      {mod.lessons.map((l) => {
+        const figs = mod.figures?.items.filter((f) => f.lessonId === l.id) ?? []
+        return (
+          <article key={l.id} className="card lesson" id={l.id}>
+            <h3>{l.title}</h3>
+            <Rich text={l.body} />
+            {figs.length > 0 && (
+              <>
+                <h4 className="sheet-h">En images</h4>
+                <FigureGrid figs={figs} />
+              </>
+            )}
+          </article>
+        )
+      })}
+      {mod.figures && <p className="sheet-scope">{mod.figures.credit}</p>}
     </section>
   )
 }
@@ -252,6 +262,23 @@ export function Sheet({ mod }: { mod: ModuleDef }) {
   )
 }
 
+function FigureGrid({ figs }: { figs: SheetFigure[] }) {
+  return (
+    <div className="fig-grid">
+      {figs.map((f) => (
+        <figure key={f.src}>
+          <a href={f.src} target="_blank" rel="noreferrer">
+            <img src={f.src} alt={f.alt} />
+          </a>
+          <figcaption>
+            <Inline text={f.caption} />
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
 function FigureSheet({ mod }: { mod: ModuleDef }) {
   if (!mod.figures) return null
   const { title, credit, items } = mod.figures
@@ -266,18 +293,7 @@ function FigureSheet({ mod }: { mod: ModuleDef }) {
       {[...sections].map(([name, figs]) => (
         <section key={name}>
           <h4 className="sheet-h">{name}</h4>
-          <div className="fig-grid">
-            {figs.map((f) => (
-              <figure key={f.src}>
-                <a href={f.src} target="_blank" rel="noreferrer">
-                  <img src={f.src} alt={f.alt} />
-                </a>
-                <figcaption>
-                  <Inline text={f.caption} />
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <FigureGrid figs={figs} />
         </section>
       ))}
       <p className="sheet-scope">{credit}</p>

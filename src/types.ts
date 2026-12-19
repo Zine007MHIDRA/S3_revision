@@ -48,6 +48,8 @@ export type Lesson = {
 export type SheetFigure = {
   /** Heading the figure is grouped under; figures of a section must be consecutive. */
   section: string
+  /** Lesson whose card also shows the figure. */
+  lessonId: string
   src: string
   alt: string
   /** Inline rich text. */

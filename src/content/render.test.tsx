@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Sheet } from '../components/Pages'
+import { Cours, Sheet } from '../components/Pages'
 import { Inline, Rich } from '../components/Rich'
 import { modules } from './registry'
 
@@ -77,6 +77,17 @@ describe('sheet figures', () => {
       expect(m.figures!.credit.trim()).not.toBe('')
       expect(out).toContain('Dibakidi Luzolo')
     }
+  })
+  it('shows every figure under an existing lesson in the Cours tab', () => {
+    for (const m of modules.filter((x) => x.figures)) {
+      const items = m.figures!.items
+      for (const f of items) expect(m.lessons.map((l) => l.id), f.src).toContain(f.lessonId)
+      const out = html(<Cours mod={m} />)
+      for (const f of items) expect(out.split(`src="${f.src}"`).length - 1, f.src).toBe(1)
+      expect(out).toContain('Dibakidi Luzolo')
+    }
+    for (const l of uml.lessons)
+      expect(uml.figures!.items.filter((f) => f.lessonId === l.id).length, l.id).toBeGreaterThanOrEqual(2)
   })
   it('adds nothing to modules without figures', () => {
     expect(html(<Sheet mod={modules.find((m) => m.id === 'os')!} />)).not.toContain('sheet-figures')

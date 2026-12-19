@@ -27,7 +27,7 @@ Texte riche : `$maths$`, `$$maths affichées$$`, `**gras**`, `` `code` ``, liste
 
 Règles :
 
-- **Contenu original uniquement.** Ce dépôt est public : ni PDF de cours, ni corrigés, ni sujets d'examen copiés. Seule exception : les images de `src/content/uml/img/`, tirées du *Recueil d'exercices sur UML* d'O. Dibakidi Luzolo (ISTA, 2025), créditées sous la fiche UML ; elles restent la propriété de leurs auteurs.
+- **Contenu original uniquement.** Ce dépôt est public : ni PDF de cours, ni corrigés, ni sujets d'examen copiés. Seule exception : les images de `src/content/uml/img/`, tirées du *Recueil d'exercices sur UML* d'O. Dibakidi Luzolo (ISTA, 2025), créditées dans les onglets Cours et Fiche du module UML ; elles restent la propriété de leurs auteurs.
 - Chaque clé de réponse `math` est vérifiée par `npm test` (elle doit s'accepter elle-même). Les clés sont recalculées indépendamment : `python scripts/verify_analyse.py`, `verify_analyse_cours.py`, `verify_algebre.py` (sympy) et `bash scripts/verify_os.sh` (exécute réellement les commandes shell), `python scripts/verify_c.py` (compile et exécute avec gcc chaque question de code C et chaque trace), `python scripts/verify_js.py` (exécute avec Node les questions JavaScript), `python scripts/verify_ro.py` (simplexe exact, Gomory, flots, scipy/sympy) et `python scripts/verify_proba.py` (fractions exactes, scipy.stats) ; pour ces deux derniers, lancer d'abord `npx vite-node scripts/dump_code.ts > scripts/.code_dump.json`. `npm test` vérifie aussi que tout le texte se rend sans erreur LaTeX.
 - Respecter le programme : pas de code des graphes (SD en C) ; Proba sans Khi-deux, Student, Fisher, Cauchy ; RO sans séparation (branch & bound), Dijkstra ni Bellman.
 

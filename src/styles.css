@@ -694,6 +694,14 @@ details summary {
 .fig-grid figcaption {
   margin-top: 4px;
 }
+.lesson .fig-grid figcaption {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.actions + .lesson,
+.actions + .sheet {
+  margin-top: 14px;
+}
 @media (min-width: 700px) {
   .fig-grid {
     grid-template-columns: 1fr 1fr;
@@ -730,6 +738,13 @@ details summary {
   }
   .fig-grid figure {
     break-inside: avoid;
+  }
+  /* An illustrated lesson can be taller than a page: split between figures instead. */
+  .lesson:has(.fig-grid) {
+    break-inside: auto;
+  }
+  .actions + .sheet {
+    margin-top: 0;
   }
   .fig-grid a {
     border: 0;
