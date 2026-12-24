@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<style>text{fill:#1b2230}.t,.th{font-size:14px}.th{font-weight:600}.ts{font-size:12px}.arr{stroke:#1b2230;stroke-width:1.3}.leader{stroke:#5b6472;stroke-width:.7;stroke-dasharray:3 3}.c-gray>rect,.c-gray>ellipse,.c-gray>polygon{fill:#f6f8fc;stroke:#1b2230;stroke-width:1}.c-gray>text{fill:#1b2230}.c-teal>rect,.c-teal>ellipse,.c-teal>polygon{fill:#E1F5EE;stroke:#0F6E56;stroke-width:1}.c-teal>text{fill:#04342C}.c-amber>rect,.c-amber>ellipse,.c-amber>polygon{fill:#FAEEDA;stroke:#854F0B;stroke-width:1}.c-amber>text{fill:#412402}.c-coral>rect,.c-coral>ellipse,.c-coral>polygon{fill:#FAECE7;stroke:#993C1D;stroke-width:1}.c-coral>text{fill:#4A1B0C}.c-purple>rect,.c-purple>ellipse,.c-purple>polygon{fill:#CECBF6;stroke:#534AB7;stroke-width:1}.c-purple>text{fill:#26215C}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#1b2230" stroke-width="1.5"/></marker></defs>
+<rect width="680" height="390" fill="#fff"/><title>Zone interruptible : deux notations équivalentes</title><desc>Le même exemple dessiné deux fois. À gauche, les flèches de sortie sont en éclair. À droite, elles sont droites avec un petit éclair à côté.</desc>
+<defs><g id="base">
+<g class="c-gray"><rect x="75" y="50" width="160" height="36" rx="12" stroke-width="0.5"/><text class="ts" x="155" y="68" text-anchor="middle" dominant-baseline="central">Enregistrer commande</text></g>
+<line class="arr" x1="155" y1="86" x2="155" y2="137" marker-end="url(#arrow)"/>
+<rect x="5" y="108" width="300" height="142" rx="12" fill="none" stroke="#3a4252" stroke-dasharray="6 4"/>
+<text class="ts" x="16" y="126">zone interruptible</text>
+<rect x="50" y="138" width="210" height="5" fill="#1b2230"/>
+<line class="arr" x1="80" y1="143" x2="80" y2="173" marker-end="url(#arrow)"/><line class="arr" x1="230" y1="143" x2="230" y2="173" marker-end="url(#arrow)"/>
+<g class="c-teal"><polygon points="20,174 140,174 140,210 20,210 30,192" stroke-width="0.5"/><text class="ts" x="84" y="192" text-anchor="middle" dominant-baseline="central">Paiement reçu</text></g>
+<g class="c-teal"><polygon points="217,174 243,174 217,210 243,210" stroke-width="1"/></g><text class="ts" x="250" y="196">30 min</text>
+<g class="c-gray"><rect x="12" y="300" width="136" height="40" rx="12" stroke-width="0.5"/><text class="ts" x="80" y="313" text-anchor="middle" dominant-baseline="central">Préparer</text><text class="ts" x="80" y="328" text-anchor="middle" dominant-baseline="central">la commande</text></g>
+<g class="c-gray"><rect x="162" y="300" width="136" height="40" rx="12" stroke-width="0.5"/><text class="ts" x="230" y="313" text-anchor="middle" dominant-baseline="central">Annuler</text><text class="ts" x="230" y="328" text-anchor="middle" dominant-baseline="central">la commande</text></g>
+</g></defs>
+<text class="th" x="170" y="30" text-anchor="middle">1. Flèche en éclair</text><text class="th" x="510" y="30" text-anchor="middle">2. Flèche droite + petit éclair</text>
+<use href="#base" x="15" y="0"/><use href="#base" x="355" y="0"/>
+<path class="arr" fill="none" d="M95 210L86 242L104 232L95 299" marker-end="url(#arrow)"/>
+<path class="arr" fill="none" d="M245 210L236 242L254 232L245 299" marker-end="url(#arrow)"/>
+<line class="arr" x1="435" y1="210" x2="435" y2="299" marker-end="url(#arrow)"/><line class="arr" x1="585" y1="210" x2="585" y2="299" marker-end="url(#arrow)"/>
+<path d="M454 260L446 275L458 272L450 288M604 260L596 275L608 272L600 288" fill="none" stroke="#D85A30" stroke-width="2"/>
+</svg>

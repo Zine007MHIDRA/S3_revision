@@ -10,12 +10,20 @@ import etatsNotation from './img/etats-notation.png'
 import sequenceAlt from './img/sequence-alt.png'
 import sequenceLoopOpt from './img/sequence-loop-opt.png'
 import sequenceNotation from './img/sequence-notation.png'
+import activitesLaboratoire from './img/td/activites-laboratoire.svg'
+import casCabinet from './img/td/cas-cabinet.svg'
+import classesBibliotheque from './img/td/classes-bibliotheque.svg'
+import classesLocation from './img/td/classes-location.svg'
+import etatsCommande from './img/td/etats-commande.svg'
+import sequenceRapport from './img/td/sequence-rapport.svg'
+import troisCadres from './img/td/trois-cadres.svg'
+import zoneInterruptible from './img/td/zone-interruptible.svg'
 
-/** Third-party images: see the exception to the original-content rule in README.md. */
+/** The PNGs are third-party (see the exception in README.md); img/td/*.svg are original worked examples. */
 export const figures: SheetFigures = {
   title: 'UML en images',
   credit:
-    'Images : O. Dibakidi Luzolo, « Recueil d\'exercices sur UML », ISTA, édition 2025, et les sources qu\'il cite (notation de séquence : uml-diagrams.org). Légendes : ce site.',
+    'Images : O. Dibakidi Luzolo, « Recueil d\'exercices sur UML », ISTA, édition 2025, et les sources qu\'il cite (notation de séquence : uml-diagrams.org). Grands exemples et légendes : ce site.',
   items: [
     {
       section: 'Cas d\'utilisation',
@@ -32,6 +40,14 @@ export const figures: SheetFigures = {
       caption: '**Exemple, réservation.** Le responsable hérite de l\'enseignant, donc de tous ses cas. Toute réservation **inclut** la vérification de disponibilité.',
     },
     {
+      section: 'Cas d\'utilisation',
+      lessonId: 'uml-usecase',
+      src: casCabinet,
+      large: true,
+      alt: 'Cas d\'utilisation d\'un cabinet médical avec include, extend et héritage entre acteurs',
+      caption: '**Exemple, cabinet médical.** « doit » donne **include**, « s\'il le souhaite » donne **extend**. Le médecin-chef hérite du médecin. La règle des 24 h avant annulation n\'est **pas** un cas : elle va dans la description textuelle.',
+    },
+    {
       section: 'Classes',
       lessonId: 'uml-classes',
       src: classesNotation,
@@ -44,6 +60,22 @@ export const figures: SheetFigures = {
       src: classesVols,
       alt: 'Diagramme de classes d\'une réservation de vols : client, réservation, passager, vol, aéroport, escale',
       caption: '**Exemple, vols.** Un client a `0..*` réservations, une réservation a `1` client. **InfosEscale** est une classe-association : les heures dépendent du vol **et** de l\'aéroport.',
+    },
+    {
+      section: 'Classes',
+      lessonId: 'uml-classes',
+      src: classesLocation,
+      large: true,
+      alt: 'Diagramme de classes d\'une agence de location de véhicules',
+      caption: '**Exemple, location de véhicules.** Chaîne centrale : Client, Réservation, Contrat, Facture. En notes : véhicule disponible sur toute la période, pas de location en maintenance, une seule location active par client et par véhicule.',
+    },
+    {
+      section: 'Classes',
+      lessonId: 'uml-classes',
+      src: classesBibliotheque,
+      large: true,
+      alt: 'Diagramme de classes d\'une bibliothèque : auteur, ouvrage, exemplaire, emprunt, adhérent, pénalité',
+      caption: '**Exemple, bibliothèque.** On emprunte un **exemplaire**, pas un ouvrage. « Au plus 3 emprunts en cours » est une contrainte en note, pas une multiplicité `0..3`.',
     },
     {
       section: 'Séquence',
@@ -67,6 +99,14 @@ export const figures: SheetFigures = {
       caption: '**Exemple, loop + opt.** Pour chaque prêt (**loop**), on change le statut seulement si la date est dépassée (**opt**, sans else).',
     },
     {
+      section: 'Séquence',
+      lessonId: 'uml-sequence',
+      src: sequenceRapport,
+      large: true,
+      alt: 'Séquence d\'ajout d\'un rapport d\'analyse avec deux fragments alt imbriqués',
+      caption: '**Exemple, ajouter un rapport.** Deux **alt** imbriqués : authentification, puis référence. Le rapport est **créé** en cours de route, et le système fournit lui-même la date.',
+    },
+    {
       section: 'États-transitions',
       lessonId: 'uml-etats',
       src: etatsNotation,
@@ -81,6 +121,14 @@ export const figures: SheetFigures = {
       caption: '**Exemple, distributeur.** Même événement `insérerCarte`, deux gardes **exclusives**. `when(nbEssais = 3)` est un événement de changement.',
     },
     {
+      section: 'États-transitions',
+      lessonId: 'uml-etats',
+      src: etatsCommande,
+      large: true,
+      alt: 'États d\'une commande en ligne, de l\'attente de paiement à la livraison ou à l\'annulation',
+      caption: '**Exemple, commande.** Un état se nomme « Expédiée », pas « Expédier ». Même événement `paiementRefusé`, deux gardes **exclusives**. Aucune annulation dès que la préparation commence.',
+    },
+    {
       section: 'Activités',
       lessonId: 'uml-activite',
       src: activitesNotation,
@@ -93,6 +141,30 @@ export const figures: SheetFigures = {
       src: activitesMousse,
       alt: 'Recette de mousse au chocolat répartie entre assistant et chef, avec travail en parallèle',
       caption: '**Exemple, mousse au chocolat.** Un couloir par personne. On ne mélange que lorsque les **deux** branches sont finies (**join**). Sablier : attente de 3 h.',
+    },
+    {
+      section: 'Activités',
+      lessonId: 'uml-activite',
+      src: activitesLaboratoire,
+      large: true,
+      alt: 'Activités d\'une analyse médicale : partitions, attente de réponse et délai de 24 heures',
+      caption: '**Exemple, laboratoire.** Accord, refus et délai sont attendus **en même temps** : le premier arrivé interrompt les autres. Pas de **join** après ce fork, sinon le processus bloque.',
+    },
+    {
+      section: 'Activités',
+      lessonId: 'uml-activite',
+      src: troisCadres,
+      large: true,
+      alt: 'Comparaison entre zone interruptible, zone d\'expansion et partitions',
+      caption: '**Trois cadres.** Interruptible : « à tout moment », « si le délai expire ». Expansion : « pour chaque ». Partitions : qui fait quoi.',
+    },
+    {
+      section: 'Activités',
+      lessonId: 'uml-activite',
+      src: zoneInterruptible,
+      large: true,
+      alt: 'Deux façons de dessiner la sortie d\'une zone interruptible',
+      caption: '**Sortie d\'une zone interruptible.** Flèche en éclair, ou flèche droite avec un petit éclair à côté : les deux notations sont valables.',
     },
   ],
 }

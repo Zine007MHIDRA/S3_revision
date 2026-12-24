@@ -76,7 +76,7 @@ describe('sheet figures', () => {
       const out = html(<Sheet mod={m} />)
       expect((out.match(/<img /g) ?? []).length, m.id).toBe(m.figures!.items.length)
       for (const f of m.figures!.items) {
-        expect(f.src).toMatch(/\.png$/)
+        expect(f.src).toMatch(/\.(png|svg)$/)
         expect(f.alt.trim()).not.toBe('')
         expect(f.caption.trim()).not.toBe('')
       }

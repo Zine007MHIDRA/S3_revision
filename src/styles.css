@@ -691,6 +691,14 @@ details summary {
   max-height: 440px;
   margin: 0 auto;
 }
+.fig-grid .large {
+  grid-column: 1 / -1;
+}
+.fig-grid .large img {
+  width: 100%;
+  max-width: 760px;
+  max-height: none;
+}
 .fig-grid figcaption {
   margin-top: 4px;
 }
@@ -752,6 +760,10 @@ details summary {
   }
   .fig-grid img {
     max-height: 62mm;
+  }
+  .fig-grid .large img {
+    max-width: 100%;
+    max-height: 170mm;
   }
   .fig-grid figcaption {
     font-size: 8.8pt;

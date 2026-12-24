@@ -266,7 +266,7 @@ function FigureGrid({ figs }: { figs: SheetFigure[] }) {
   return (
     <div className="fig-grid">
       {figs.map((f) => (
-        <figure key={f.src}>
+        <figure key={f.src} className={f.large ? 'large' : undefined}>
           <a href={f.src} target="_blank" rel="noreferrer">
             <img src={f.src} alt={f.alt} />
           </a>

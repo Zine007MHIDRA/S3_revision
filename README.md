@@ -43,7 +43,7 @@ Règles :
 ## Planning et fiches
 
 - `#/plan` : planning jour par jour (17 déc. → 2 janv.) avec cases à cocher (enregistrées dans le navigateur) et liens vers le bon onglet. Il est défini dans `src/content/plan.ts` ; `plan.test.ts` vérifie qu'aucun bloc ne chevauche un examen et que chaque module a un examen blanc et sa fiche avant son propre examen.
-- `#/fiches` : les 9 fiches A4 (une page chacune, plus deux pages « UML en images » définies dans `src/content/uml/figures.ts`), imprimables ; `#/fiche/<module>` pour une seule.
+- `#/fiches` : les 9 fiches A4 (une page chacune, plus les pages « UML en images », dont les grands exemples corrigés `img/td/*.svg`, définies dans `src/content/uml/figures.ts`), imprimables ; `#/fiche/<module>` pour une seule.
 
 ## Déployer sur Vercel
 

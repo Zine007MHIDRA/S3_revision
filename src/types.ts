@@ -87,6 +87,8 @@ export type SheetFigure = {
   alt: string
   /** Inline rich text. */
   caption: string
+  /** Dense diagram: takes the full width instead of half. */
+  large?: boolean
 }
 
 export type SheetFigures = {
