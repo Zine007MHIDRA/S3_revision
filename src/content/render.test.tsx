@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Cours, Sheet } from '../components/Pages'
+import { Cours, Methods, MethodsPage, Sheet } from '../components/Pages'
 import { Inline, Rich } from '../components/Rich'
 import { PAPER_TOPIC } from '../engine/paper'
 import { modules } from './registry'
@@ -62,6 +62,42 @@ describe('cheat sheets', () => {
       expect(visible, `${m.id} raw table rows`).not.toMatch(/\|\s*---/)
     })
   }
+})
+
+describe('methods', () => {
+  const withMethods = modules.filter((m) => m.methods)
+  const PARTS = ['spot', 'formulas', 'steps', 'statement', 'answer', 'traps'] as const
+
+  it('covers exactly the four written-maths modules', () => {
+    expect(withMethods.map((m) => m.id).sort()).toEqual(['algebre', 'analyse', 'proba', 'ro'])
+  })
+  it('has unique ids', () => {
+    const ids = withMethods.flatMap((m) => m.methods!.map((x) => x.id))
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+  for (const m of withMethods) {
+    it(`${m.id}: every card is complete and renders cleanly`, () => {
+      expect(m.methods!.length).toBeGreaterThanOrEqual(9)
+      const texts: [string, string][] = [['intro', m.methodsIntro ?? '']]
+      for (const x of m.methods!) for (const p of PARTS) texts.push([`${x.id}/${p}`, x[p]])
+      for (const [where, text] of texts) {
+        expect(text.trim(), where).not.toBe('')
+        const out = html(<Rich text={text} />)
+        expect(out, where).not.toContain('katex-error')
+        // KaTeX keeps the LaTeX source in an <annotation>, so look at the visible text only.
+        const visible = out.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '')
+        expect(visible, where).not.toMatch(/\*\*|\$|`|\|\s*---|### /)
+      }
+      const page = html(<Methods mod={m} />)
+      for (const x of m.methods!) {
+        expect(html(<Inline text={x.title} />), x.id).not.toContain('katex-error')
+        expect(page.split(`id="${x.id}"`).length - 1, x.id).toBe(1)
+      }
+    })
+  }
+  it('exports the print page', () => {
+    expect(typeof MethodsPage).toBe('function')
+  })
 })
 
 describe('sheet figures', () => {

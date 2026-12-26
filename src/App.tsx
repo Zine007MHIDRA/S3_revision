@@ -1,7 +1,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Plan } from './components/Plan'
-import { AllSheets, Home, ModulePage, SheetPage, Weak } from './components/Pages'
+import { AllSheets, Home, MethodsPage, ModulePage, SheetPage, Weak } from './components/Pages'
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -19,6 +19,7 @@ function AnimatedRoutes() {
           <Route path="/m/:id" element={<ModulePage />} />
           <Route path="/weak" element={<Weak />} />
           <Route path="/fiche/:id" element={<SheetPage />} />
+          <Route path="/methodes/:id" element={<MethodsPage />} />
           <Route path="/fiches" element={<AllSheets />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="*" element={<Home />} />

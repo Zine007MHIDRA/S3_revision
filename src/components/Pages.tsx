@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { allQuestions, byId, modules } from '../content/registry'
 import { isWeak, load, resetAll } from '../lib/storage'
-import type { ModuleDef, SheetFigure } from '../types'
+import type { Method, ModuleDef, SheetFigure } from '../types'
 import { ExamRunner } from './ExamRunner'
 import { Practice } from './Practice'
 import { Inline, Rich } from './Rich'
@@ -105,7 +105,7 @@ export function Home() {
   )
 }
 
-type Tab = 'cours' | 'pratique' | 'examen' | 'fiche'
+type Tab = 'cours' | 'methodes' | 'pratique' | 'examen' | 'fiche'
 
 /** Keyed on the id so switching module resets the tab, exam and practice state. */
 export function ModulePage() {
@@ -119,7 +119,7 @@ function ModuleView({ id }: { id: string }) {
   // ?tab=examen etc. lets the planning link straight to the right tab
   const wanted = params.get('tab')
   const [tab, setTab] = useState<Tab>(
-    wanted === 'pratique' || wanted === 'examen' || (wanted === 'fiche' && mod?.cheatsheet) ? (wanted as Tab) : 'cours',
+    wanted === 'pratique' || wanted === 'examen' || (wanted === 'fiche' && mod?.cheatsheet) || (wanted === 'methodes' && mod?.methods) ? (wanted as Tab) : 'cours',
   )
   // Panels are mounted on first visit and then only hidden, so switching tabs never
   // throws away answers, the current question or a mock exam in progress.
@@ -155,6 +155,7 @@ function ModuleView({ id }: { id: string }) {
         {(
           [
             ['cours', `Cours (${mod.lessons.length})`],
+            ...(mod.methods ? ([['methodes', `Méthodes (${mod.methods.length})`]] as [Tab, string][]) : []),
             ['pratique', `Entraînement (${mod.questions.length})`],
             ['examen', 'Examen blanc'],
             ...(mod.cheatsheet ? ([['fiche', 'Fiche']] as [Tab, string][]) : []),
@@ -169,6 +170,16 @@ function ModuleView({ id }: { id: string }) {
       {visited.has('cours') && (
         <div className="tab-panel" hidden={tab !== 'cours'}>
           <Cours mod={mod} />
+        </div>
+      )}
+      {visited.has('methodes') && mod.methods && (
+        <div className="tab-panel" hidden={tab !== 'methodes'}>
+          <div className="actions no-print">
+            <Link to={`/methodes/${mod.id}`} className="btn primary">
+              Version imprimable (A4)
+            </Link>
+          </div>
+          <Methods mod={mod} />
         </div>
       )}
       {visited.has('pratique') && (
@@ -216,6 +227,76 @@ export function Cours({ mod }: { mod: ModuleDef }) {
       })}
       {mod.figures && <p className="sheet-scope">{mod.figures.credit}</p>}
     </section>
+  )
+}
+
+const METHOD_PARTS: [keyof Method, string][] = [
+  ['spot', 'Reconnaître'],
+  ['formulas', 'Formules'],
+  ['steps', 'Étapes'],
+  ['statement', 'Énoncé type'],
+  ['answer', 'Rédaction modèle'],
+  ['traps', 'Pièges'],
+]
+
+/** Exam question types: jump list, writing rules, then one card per type. */
+export function Methods({ mod }: { mod: ModuleDef }) {
+  if (!mod.methods) return null
+  // Buttons, not #anchors: the hash belongs to the router.
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  return (
+    <section className="methods">
+      <nav className="card method-toc no-print" aria-label="Types de questions">
+        <h3>Quel type de question ?</h3>
+        <ol>
+          {mod.methods.map((m) => (
+            <li key={m.id}>
+              <button className="link" onClick={() => jump(m.id)}>
+                <Inline text={m.title} />
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      {mod.methodsIntro && (
+        <article className="card method">
+          <h3>Règles de rédaction</h3>
+          <Rich text={mod.methodsIntro} />
+        </article>
+      )}
+      {mod.methods.map((m, i) => (
+        <article key={m.id} id={m.id} className="card method">
+          <h3>
+            {i + 1}. <Inline text={m.title} />
+          </h3>
+          {METHOD_PARTS.map(([part, label]) => (
+            <div key={part} className={`method-part ${part}`}>
+              <h4>{label}</h4>
+              <Rich text={m[part]} />
+            </div>
+          ))}
+        </article>
+      ))}
+    </section>
+  )
+}
+
+/** Print view of the methods of one module. */
+export function MethodsPage() {
+  const { id = '' } = useParams()
+  const mod = byId(id)
+  if (!mod?.methods) return <p className="empty">Méthodes introuvables. <Link to="/">Retour</Link></p>
+  return (
+    <div style={{ ['--accent' as string]: mod.color }}>
+      <div className="toolbar no-print">
+        <Link to={`/m/${mod.id}?tab=methodes`}>← {mod.short}</Link>
+        <button className="btn primary" onClick={() => window.print()}>
+          Imprimer / PDF
+        </button>
+      </div>
+      <h1>Méthodes : {mod.title}</h1>
+      <Methods mod={mod} />
+    </div>
   )
 }
 

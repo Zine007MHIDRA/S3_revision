@@ -16,6 +16,10 @@ import { cheatsheet as sdcSheet } from './sdc/cheatsheet'
 import { cheatsheet as progcSheet } from './progc/cheatsheet'
 import { cheatsheet as roSheet } from './ro/cheatsheet'
 import { cheatsheet as probaSheet } from './proba/cheatsheet'
+import { methods as analyseMethods, methodsIntro as analyseMethodsIntro } from './analyse/methods'
+import { methods as algebreMethods, methodsIntro as algebreMethodsIntro } from './algebre/methods'
+import { methods as probaMethods, methodsIntro as probaMethodsIntro } from './proba/methods'
+import { methods as roMethods, methodsIntro as roMethodsIntro } from './ro/methods'
 import { lessons as analyseDlLessons } from './analyse/lessons'
 import { lessonsCours as analyseCoursLessons } from './analyse/lessons-cours'
 import { questions as analyseDlQuestions } from './analyse/questions'
@@ -77,6 +81,8 @@ export const modules: ModuleDef[] = [
     wave: 1,
     color: '#f43f5e',
     lessons: algLessons,
+    methods: algebreMethods,
+    methodsIntro: algebreMethodsIntro,
     cheatsheet: algebreSheet,
     questions: algQuestions,
     exam: { minutes: 90, count: 16 },
@@ -89,6 +95,8 @@ export const modules: ModuleDef[] = [
     wave: 1,
     color: '#f59e0b',
     lessons: [...analyseCoursLessons, ...analyseDlLessons],
+    methods: analyseMethods,
+    methodsIntro: analyseMethodsIntro,
     cheatsheet: analyseSheet,
     questions: [...analyseCoursQuestions, ...analyseDlQuestions],
     exam: { minutes: 90, count: 18 },
@@ -141,6 +149,8 @@ export const modules: ModuleDef[] = [
     color: '#ec4899',
     outOfScope: ['Méthode de séparation (branch & bound)', 'Dijkstra et Bellman', 'Les flots restent au programme'],
     lessons: roLessons,
+    methods: roMethods,
+    methodsIntro: roMethodsIntro,
     cheatsheet: roSheet,
     questions: [...roQuestions, ...paperQuestions(roPapers)],
     papers: roPapers,
@@ -155,6 +165,8 @@ export const modules: ModuleDef[] = [
     color: '#84cc16',
     outOfScope: ['Lois du Khi-deux, de Student, de Fisher et de Cauchy'],
     lessons: probaLessons,
+    methods: probaMethods,
+    methodsIntro: probaMethodsIntro,
     cheatsheet: probaSheet,
     questions: [...probaQuestions, ...paperQuestions(probaPapers)],
     papers: probaPapers,

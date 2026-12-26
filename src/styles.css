@@ -1065,3 +1065,74 @@ details summary {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------- Méthodes: one card per exam question type ---------- */
+.actions + .methods {
+  margin-top: 14px;
+}
+.method {
+  scroll-margin-top: 12px;
+}
+.method-toc ol {
+  margin: 0;
+  padding-left: 24px;
+}
+.method-toc li {
+  padding: 3px 0;
+}
+.method-toc .link {
+  text-align: left;
+  vertical-align: top;
+}
+.method .rich li {
+  padding: 2px 0;
+}
+/* Keeps stacked fractions apart when an inline formula wraps. */
+.method .rich .katex .base {
+  padding: 2px 0;
+}
+.method-part {
+  margin-top: 14px;
+}
+.method-part h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+}
+.method-part .rich > :last-child {
+  margin-bottom: 0;
+}
+.method-part.answer {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.method-part.traps h4 {
+  color: var(--ko);
+}
+/* Long inline formulas scroll inside the card instead of widening the page. */
+.method .rich p {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+@media print {
+  .methods {
+    font-size: 9.8pt;
+    line-height: 1.35;
+  }
+  .method {
+    break-inside: auto;
+    box-shadow: none;
+    padding: 8px 10px;
+  }
+  .method h3,
+  .method-part h4 {
+    break-after: avoid;
+  }
+  .method-part {
+    margin-top: 8px;
+  }
+  .method .rich p {
+    overflow: visible;
+  }
+}

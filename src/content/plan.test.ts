@@ -46,6 +46,7 @@ describe('revision schedule', () => {
         const m = modules.find((x) => x.id === b.moduleId)
         expect(m, `${b.id}: unknown module ${b.moduleId}`).toBeTruthy()
         if (b.tab === 'fiche') expect(m!.cheatsheet, `${b.id}: ${m!.id} has no cheat sheet`).toBeTruthy()
+        if (b.tab === 'methodes') expect(m!.methods?.length, `${b.id}: ${m!.id} has no methods`).toBeGreaterThan(0)
         if (b.tab === 'pratique' || b.tab === 'examen') expect(m!.questions.length, `${b.id}`).toBeGreaterThan(0)
         if (b.tab === 'cours') expect(m!.lessons.length, `${b.id}`).toBeGreaterThan(0)
       }

@@ -4,7 +4,7 @@
  * exam, that every module gets a timed mock exam and its cheat sheet before its
  * own exam, and that no day is overloaded.
  */
-export type PlanTab = 'cours' | 'pratique' | 'examen' | 'fiche' | 'weak'
+export type PlanTab = 'cours' | 'pratique' | 'examen' | 'fiche' | 'methodes' | 'weak'
 
 export type PlanBlock = {
   id: string
@@ -274,12 +274,12 @@ export const plan: PlanDay[] = [
       {
         id: 'd1227-3', start: '18:00', end: '19:15', moduleId: 'analyse', tab: 'fiche',
         title: 'Fiche Analyse',
-        detail: 'Relis la fiche. Écris sur une feuille les DL usuels et le tableau p/q de mémoire.',
+        detail: 'Relis la fiche et les rédactions modèles de l\'onglet Méthodes. Écris sur une feuille les DL usuels et le tableau p/q de mémoire.',
       },
       {
         id: 'd1227-4', start: '19:15', end: '20:30', moduleId: 'algebre', tab: 'fiche',
         title: 'Fiche Algèbre, puis Points faibles',
-        detail: 'Relis la fiche (distance, projection, reste par (x-a)², éléments simples) puis 10 minutes de Points faibles.',
+        detail: 'Relis la fiche et l\'onglet Méthodes (distance, projection, reste par (x-a)², éléments simples), puis 10 minutes de Points faibles.',
       },
     ],
   },
@@ -292,12 +292,12 @@ export const plan: PlanDay[] = [
       {
         id: 'd1228-1', start: '08:30', end: '10:00', moduleId: 'algebre', tab: 'fiche',
         title: 'Algèbre : fiche et deux exercices types',
-        detail: 'Relis la fiche, puis un exercice hyperplan/projection et un exercice polynômes ou éléments simples.',
+        detail: 'Relis la fiche, puis rédige un exercice hyperplan/projection et un exercice polynômes ou éléments simples. Compare avec l\'onglet Méthodes.',
       },
       {
         id: 'd1228-1b', start: '10:00', end: '11:30', moduleId: 'analyse', tab: 'fiche',
         title: 'Analyse : fiche et deux exercices types',
-        detail: 'Relis la fiche, puis un exercice DL + asymptote et un exercice de courbe paramétrée (point critique).',
+        detail: 'Relis la fiche, puis rédige un exercice DL + asymptote et un exercice de courbe paramétrée (point critique). Compare avec l\'onglet Méthodes.',
       },
       {
         id: 'd1228-2', start: '18:30', end: '20:00', moduleId: 'sdc', tab: 'examen',
@@ -351,7 +351,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1230-2', start: '14:00', end: '17:00', moduleId: 'proba', tab: 'pratique',
         title: 'Proba : Entraînement complet puis examen blanc',
-        detail: 'Passe toutes les questions (lois usuelles, Bayes, approximations normales), puis un examen blanc.',
+        detail: 'Lis l\'onglet Méthodes, passe toutes les questions (lois usuelles, Bayes, approximations normales), puis un examen blanc.',
       },
       {
         id: 'd1230-3', start: '18:00', end: '21:00', moduleId: 'ro', tab: 'cours',
@@ -374,7 +374,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1231-2', start: '14:30', end: '17:30', moduleId: 'ro', tab: 'pratique',
         title: 'RO : Entraînement simplexe, dualité, Gomory',
-        detail: 'Les questions de calcul d\'abord (simplexe, dual sans simplexe, coupe de Gomory), sur papier.',
+        detail: 'Les questions de calcul d\'abord (simplexe, dual sans simplexe, coupe de Gomory), sur papier, rédigées comme dans l\'onglet Méthodes.',
       },
       {
         id: 'd1231-3', start: '18:30', end: '20:30', moduleId: 'ro', tab: 'examen',
@@ -400,12 +400,12 @@ export const plan: PlanDay[] = [
       {
         id: 'd0101-3', start: '18:00', end: '19:00', moduleId: 'ro', tab: 'fiche',
         title: 'Fiche RO',
-        detail: 'Relis la fiche, puis une coupe de Gomory et un flot de coût minimal sur papier.',
+        detail: 'Relis la fiche et l\'onglet Méthodes, puis une coupe de Gomory et un flot de coût minimal sur papier.',
       },
       {
         id: 'd0101-4', start: '19:00', end: '20:00', moduleId: 'proba', tab: 'fiche',
         title: 'Fiche Proba, puis repos',
-        detail: 'Relis la fiche, prépare tes affaires et couche-toi avant 23 h.',
+        detail: 'Relis la fiche et les rédactions modèles de l\'onglet Méthodes, prépare tes affaires et couche-toi avant 23 h.',
       },
     ],
   },

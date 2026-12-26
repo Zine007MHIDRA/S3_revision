@@ -27,6 +27,7 @@ const TAB_LABEL: Record<string, string> = {
   pratique: 'Entraînement',
   examen: 'Examen blanc',
   fiche: 'Fiche',
+  methodes: 'Méthodes',
   weak: 'Points faibles',
 }
 

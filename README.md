@@ -34,6 +34,10 @@ OS, UML, Web 2, SD en C, RO et Proba ont deux sujets fixes de 90 min sur 20, dan
 - `python scripts/verify_exams.py` (après `dump_code.ts`) exécute le code des corrigés : bash, C avec gcc, pages Web dans Chrome, et recalcule les résultats de RO et de Proba.
 - `papers.test.tsx` vérifie que chaque sujet dure 90 min et fait 20 points.
 
+### Méthodes et rédaction
+
+Analyse, Algèbre, RO et Proba ont un onglet « Méthodes » : une carte par type de question (reconnaître, formules, étapes, énoncé type, rédaction modèle, pièges), dans `src/content/<module>/methods.ts` (`methods` et `methodsIntro`, enregistrés dans `registry.ts`). L'onglet n'apparaît que si le module a des méthodes. Version imprimable : `#/methodes/<module>`. `python scripts/verify_methods.py` recalcule les résultats des rédactions modèles.
+
 Règles :
 
 - **Contenu original uniquement.** Ce dépôt est public : ni PDF de cours, ni corrigés, ni sujets d'examen copiés. Seule exception : les images `src/content/uml/img/*.png`, tirées du *Recueil d'exercices sur UML* d'O. Dibakidi Luzolo (ISTA, 2025), créditées dans les onglets Cours et Fiche du module UML ; elles restent la propriété de leurs auteurs.

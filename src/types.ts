@@ -78,6 +78,20 @@ export type Lesson = {
   body: string
 }
 
+/** One exam question type: how to spot it, solve it and write it up. All fields are rich text. */
+export type Method = {
+  id: string
+  title: string
+  /** Wording of the exam that signals this type. */
+  spot: string
+  formulas: string
+  steps: string
+  statement: string
+  /** Full answer, written as it should appear on the exam paper. */
+  answer: string
+  traps: string
+}
+
 export type SheetFigure = {
   /** Heading the figure is grouped under; figures of a section must be consecutive. */
   section: string
@@ -108,6 +122,10 @@ export type ModuleDef = {
   /** Tell the student what is deliberately out of the exam. */
   outOfScope?: string[]
   lessons: Lesson[]
+  /** Exam question types with a model written answer. */
+  methods?: Method[]
+  /** General rules for writing answers in this module, shown above the methods. */
+  methodsIntro?: string
   /** One-page printable summary (rich text with `### ` section headings). */
   cheatsheet?: string
   /** Illustrated pages shown after the cheat sheet. */
