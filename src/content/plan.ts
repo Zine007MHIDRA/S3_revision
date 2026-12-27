@@ -307,7 +307,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1228-3', start: '20:00', end: '21:30', moduleId: 'web2', tab: 'examen',
         title: 'Web 2 : examen blanc (90 min)',
-        detail: 'Puis corrige. Dernière relecture légère, couche-toi avant 23 h.',
+        detail: 'Puis corrige avec l\'onglet Méthodes. Dernière relecture légère, couche-toi avant 23 h.',
       },
     ],
   },
@@ -346,7 +346,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1230-1', start: '09:00', end: '12:00', moduleId: 'progc', tab: 'pratique',
         title: 'Prog C : exercices à la main',
-        detail: 'Pointeurs, tableaux (miroir, rotation, max), récursivité, tableaux de pointeurs de fonctions. Papier d\'abord, site ensuite.',
+        detail: 'Onglet Méthodes : cache la rédaction modèle, écris la tienne, compare. Pointeurs, tableaux (miroir, rotation, max), récursivité, tableaux de pointeurs de fonctions.',
       },
       {
         id: 'd1230-2', start: '14:00', end: '17:00', moduleId: 'proba', tab: 'pratique',

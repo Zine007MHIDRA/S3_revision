@@ -271,7 +271,7 @@ export function Methods({ mod }: { mod: ModuleDef }) {
           </h3>
           {METHOD_PARTS.map(([part, label]) => (
             <div key={part} className={`method-part ${part}`}>
-              <h4>{label}</h4>
+              <h4>{(part === 'formulas' && mod.formulasLabel) || label}</h4>
               <Rich text={m[part]} />
             </div>
           ))}

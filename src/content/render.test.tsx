@@ -68,8 +68,8 @@ describe('methods', () => {
   const withMethods = modules.filter((m) => m.methods)
   const PARTS = ['spot', 'formulas', 'steps', 'statement', 'answer', 'traps'] as const
 
-  it('covers exactly the four written-maths modules', () => {
-    expect(withMethods.map((m) => m.id).sort()).toEqual(['algebre', 'analyse', 'proba', 'ro'])
+  it('covers the written-maths and the code modules', () => {
+    expect(withMethods.map((m) => m.id).sort()).toEqual(['algebre', 'analyse', 'proba', 'progc', 'ro', 'web2'])
   })
   it('has unique ids', () => {
     const ids = withMethods.flatMap((m) => m.methods!.map((x) => x.id))
@@ -85,7 +85,8 @@ describe('methods', () => {
         const out = html(<Rich text={text} />)
         expect(out, where).not.toContain('katex-error')
         // KaTeX keeps the LaTeX source in an <annotation>, so look at the visible text only.
-        const visible = out.replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '')
+        // Code is shown as is: `int **p` and `[href$=".pdf"]` are not markup.
+        const visible = out.replace(/<annotation[\s\S]*?<\/annotation>|<code>[\s\S]*?<\/code>/g, '').replace(/<[^>]+>/g, '')
         expect(visible, where).not.toMatch(/\*\*|\$|`|\|\s*---|### /)
       }
       const page = html(<Methods mod={m} />)

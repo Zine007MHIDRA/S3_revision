@@ -126,6 +126,8 @@ export type ModuleDef = {
   methods?: Method[]
   /** General rules for writing answers in this module, shown above the methods. */
   methodsIntro?: string
+  /** Heading of the « Formules » part when the module is about code. */
+  formulasLabel?: string
   /** One-page printable summary (rich text with `### ` section headings). */
   cheatsheet?: string
   /** Illustrated pages shown after the cheat sheet. */

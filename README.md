@@ -36,7 +36,7 @@ OS, UML, Web 2, SD en C, RO et Proba ont deux sujets fixes de 90 min sur 20, dan
 
 ### Méthodes et rédaction
 
-Analyse, Algèbre, RO et Proba ont un onglet « Méthodes » : une carte par type de question (reconnaître, formules, étapes, énoncé type, rédaction modèle, pièges), dans `src/content/<module>/methods.ts` (`methods` et `methodsIntro`, enregistrés dans `registry.ts`). L'onglet n'apparaît que si le module a des méthodes. Version imprimable : `#/methodes/<module>`. `python scripts/verify_methods.py` recalcule les résultats des rédactions modèles.
+Analyse, Algèbre, RO, Proba, Web 2 et Prog C ont un onglet « Méthodes » : une carte par type de question (reconnaître, formules, étapes, énoncé type, rédaction modèle, pièges), dans `src/content/<module>/methods.ts` (`methods` et `methodsIntro`, enregistrés dans `registry.ts`). L'onglet n'apparaît que si le module a des méthodes. Version imprimable : `#/methodes/<module>`. `python scripts/verify_methods.py` recalcule les résultats des rédactions modèles. Pour Web 2 et Prog C : `npx vite-node scripts/dump_methods.ts > scripts/.methods_dump.json`, puis `python scripts/verify_methods_code.py` exécute le code des rédactions (Chrome et gcc).
 
 Règles :
 

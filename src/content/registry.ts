@@ -20,6 +20,8 @@ import { methods as analyseMethods, methodsIntro as analyseMethodsIntro } from '
 import { methods as algebreMethods, methodsIntro as algebreMethodsIntro } from './algebre/methods'
 import { methods as probaMethods, methodsIntro as probaMethodsIntro } from './proba/methods'
 import { methods as roMethods, methodsIntro as roMethodsIntro } from './ro/methods'
+import { methods as web2Methods, methodsIntro as web2MethodsIntro } from './web2/methods'
+import { methods as progcMethods, methodsIntro as progcMethodsIntro } from './progc/methods'
 import { lessons as analyseDlLessons } from './analyse/lessons'
 import { lessonsCours as analyseCoursLessons } from './analyse/lessons-cours'
 import { questions as analyseDlQuestions } from './analyse/questions'
@@ -109,6 +111,9 @@ export const modules: ModuleDef[] = [
     wave: 2,
     color: '#10b981',
     lessons: web2Lessons,
+    methods: web2Methods,
+    methodsIntro: web2MethodsIntro,
+    formulasLabel: 'À connaître par cœur',
     cheatsheet: web2Sheet,
     questions: [...web2Questions, ...paperQuestions(web2Papers)],
     papers: web2Papers,
@@ -136,6 +141,9 @@ export const modules: ModuleDef[] = [
     wave: 2,
     color: '#64748b',
     lessons: pcLessons,
+    methods: progcMethods,
+    methodsIntro: progcMethodsIntro,
+    formulasLabel: 'À connaître par cœur',
     cheatsheet: progcSheet,
     questions: pcQuestions,
     exam: { minutes: 90, count: 20 },
