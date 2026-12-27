@@ -302,7 +302,7 @@ export const plan: PlanDay[] = [
       {
         id: 'd1228-2', start: '18:30', end: '20:00', moduleId: 'sdc', tab: 'examen',
         title: 'SD en C : examen blanc (90 min)',
-        detail: 'Code à la main. Corrige et note les structures où tu hésites (files circulaires, ABR, tas).',
+        detail: 'Code à la main. Corrige avec l\'onglet Méthodes et note les structures où tu hésites (files circulaires, ABR, tas).',
       },
       {
         id: 'd1228-3', start: '20:00', end: '21:30', moduleId: 'web2', tab: 'examen',

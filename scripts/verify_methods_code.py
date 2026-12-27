@@ -1,10 +1,11 @@
-"""Run the code of the model answers in the « Méthodes » tab of Web 2 and Prog C.
+"""Run the code of the model answers in the « Méthodes » tab of Web 2, SD en C and Prog C.
 
     npx vite-node scripts/dump_methods.ts > scripts/.methods_dump.json
     python scripts/verify_methods_code.py
 
 The ``` blocks are read from the site content itself. Web pages are driven in headless
-Chrome with virtual time, C programs are compiled with gcc -Wall -Werror and run.
+Chrome with virtual time, C programs are compiled with gcc -Wall -Werror and run,
+and the hand traces of SD en C (heap, BST, AVL, traversals) are recomputed.
 """
 import html as H, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -158,6 +159,183 @@ c('pc-m-struct', 'Nom et prix : ' * 3 + '\nMoyenne : 30.00\nlampe\n', 'stylo 10\
 c('pc-m-recursif', '1 1 2 5\n3 : ensemble 1\n1 : ensemble 2\n4 : ensemble 2\n2 : ensemble 1\n' + 'partition impossible\n' * 2,
   main='''int main(void) { int ch[4]; printf("%d %d %d %d\\n", nb_chiffres(0), nb_chiffres(9), nb_chiffres(10), nb_chiffres(12345));
   partition((int[]) {3, 1, 4, 2}, 4, ch); partition((int[]) {1, 1, 6}, 3, ch); partition((int[]) {1, 2}, 2, ch); return 0; }''')
+
+# ---------------------------------------------------------------- SD en C
+def sd(mid, want, main, pre='', types=True, stdin=''):
+    """The type of the card (formulas), course primitives, the answer's functions, then a test main."""
+    ty = [x for x in blocks(mid, 'formulas') if 'typedef' in x] if types else []
+    code = [x for x in blocks(mid) if '{' in x]
+    src = '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n'
+    if 'typedef int Element' not in ''.join(ty + code) and 'typedef char Element' not in pre:
+        src += 'typedef int Element;\n'
+    src += '\n'.join(ty) + '\n' + pre + '\n' + '\n'.join(code) + '\n' + main
+    jobs.append(lambda: compile_run(mid, src, stdin, want))
+
+
+PILE = '''Pile pile_vide(void) { Pile p; p.sommet = -1; return p; }
+int %s(Pile p) { return p.sommet == -1; }
+Pile empiler(Pile p, Element e) { if (p.sommet >= MAX_PILE - 1) exit(3); p.elements[++p.sommet] = e; return p; }
+Pile depiler(Pile p) { if (p.sommet == -1) exit(4); p.sommet--; return p; }
+Element sommet(Pile p) { if (p.sommet == -1) exit(5); return p.elements[p.sommet]; }
+'''
+FILE = '''File file_vide(void) { File f; f.tete = f.queue = 0; return f; }
+int %s(File f) { return f.tete == f.queue; }
+File enfiler(File f, Element e) { if ((f.queue + 1) %% MAX_FILE == f.tete) exit(6); f.queue = (f.queue + 1) %% MAX_FILE; f.tab[f.queue] = e; return f; }
+File defiler(File f) { if (f.tete == f.queue) exit(7); f.tete = (f.tete + 1) %% MAX_FILE; return f; }
+Element tete(File f) { if (f.tete == f.queue) exit(8); return f.tab[(f.tete + 1) %% MAX_FILE]; }
+'''
+T_PILE = blocks('sd-m-pile-fonctions', 'formulas')[0] + '\n'
+T_FILE = blocks('sd-m-file-circulaire', 'formulas')[0].replace('100', '6') + '\n'
+T_ARBRE = blocks('sd-m-arbre-fonctions', 'formulas')[0] + '\n'
+NOEUD = 'static Arbre_Binaire N(Element v, Arbre_Binaire g, Arbre_Binaire d) { Noeud *n = malloc(sizeof(Noeud)); n->valeur = v; n->fg = g; n->fd = d; return n; }\n'
+LISTE = 'static void show(Liste l) { for (; l; l = l->suivant) printf("%d ", l->valeur); puts(""); }\n'
+T_LISTE = '\n'.join(blocks('sd-m-liste-rang', 'formulas')[:1]) + '\n'
+
+jobs.append(lambda: compile_run('sd-m-tad', re.sub(r'#include "panier.h"\n', '', '\n'.join(blocks('sd-m-tad'))), '', '2 articles\nstylo : 4.00\n'))
+sd('sd-m-simuler', '3\n2 0 30 3\n8\n', T_PILE.replace('typedef int Element;\n', '') + PILE % 'est_vide' + T_FILE.replace('6', '5') + FILE % 'file_est_vide' + '''int main(void) {
+  Pile p = pile_vide(); p = empiler(p, 8); p = empiler(p, 3); p = empiler(p, 5); p = depiler(p); p = empiler(p, 9); p = empiler(p, 1); p = depiler(p); p = depiler(p); printf("%d\\n", sommet(p));
+  File f = file_vide(); f = enfiler(f, 10); f = enfiler(f, 20); f = enfiler(f, 30); f = defiler(f); f = defiler(f); f = enfiler(f, 40); f = enfiler(f, 50);
+  printf("%d %d %d %d\\n", f.tete, f.queue, tete(f), (f.queue - f.tete + MAX_FILE) % MAX_FILE);
+  int v[] = {4, 6, 8, 2}, l[4]; for (int i = 0; i < 4; i++) l[3 - i] = v[i]; printf("%d\\n", l[1]); return 0; }''', types=False)
+sd('sd-m-liste-rang', '12 23 10 \n12 23 25 10 \n12 25 10 \n25 10 \n25 10 7 \n25 10 \n\n', LISTE + '''int main(void) { Liste l = NULL; l = inserer(l, 1, 12); l = inserer(l, 2, 10); l = inserer(l, 2, 23); show(l);
+  l = inserer(l, 3, 25); show(l); l = supprimer(l, 2); show(l); l = supprimer(l, 1); show(l); l = inserer(l, 3, 7); show(l); l = supprimer(l, 3); show(l); l = supprimer(l, 1); l = supprimer(l, 1); show(l); return 0; }''')
+sd('sd-m-liste-parcours', '1 1 0 0\n1 2 3 4 5 \n1 2 3 \n4 5 \n3 2 1 \n1 2 3 4 5 \n\n4 5 \n', LISTE + '''int main(void) { Liste a = NULL, b = NULL; for (int i = 3; i; i--) { Cellule *c = malloc(sizeof *c); c->valeur = i; c->suivant = a; a = c; }
+  for (int i = 5; i > 3; i--) { Cellule *c = malloc(sizeof *c); c->valeur = i; c->suivant = b; b = c; }
+  printf("%d %d %d %d\\n", appartient(a, 1), appartient(a, 3), appartient(a, 9), appartient(NULL, 1)); Liste r = concatener(a, b); show(r); show(a); show(b);
+  a = inverser(a); show(a); show(r); show(inverser(NULL)); show(concatener(NULL, b)); return 0; }''', pre=T_LISTE.replace('typedef int Element;\n', ''))
+sd('sd-m-double', '12 23 10 | 10 23 12 \n12 33 23 10 | 10 23 33 12 \n5 12 33 23 10 | 10 23 33 12 5 \n5 12 23 10 | 10 23 12 5 \n12 23 10 | 10 23 12 \n12 23 | 23 12 \n', '''static void show(ListeD l) { CelluleD *d = NULL; for (; l; l = l->suivant) { printf("%d ", l->valeur); d = l; } printf("| "); for (; d; d = d->precedent) printf("%d ", d->valeur); puts(""); }
+int main(void) { CelluleD *dix = calloc(1, sizeof *dix); dix->valeur = 10; ListeD l = dix; l = inserer_avant(l, dix, 23); CelluleD *c23 = dix->precedent; l = inserer_avant(l, c23, 12); CelluleD *c12 = l; show(l);
+  l = inserer_avant(l, c23, 33); show(l); l = inserer_avant(l, c12, 5); show(l); l = supprimer_place(l, c23->precedent); show(l); l = supprimer_place(l, l); show(l); l = supprimer_place(l, dix); show(l); return 0; }''')
+sd('sd-m-pile-fonctions', '2 0 0\n3 7 3 1 | 3 7 3 1 \n1 0 1 1 0\n', '''static void show(Pile p) { while (!est_vide(p)) { printf("%d ", sommet(p)); p = depiler(p); } }
+int main(void) { Pile p = pile_vide(); printf("%d ", compter(empiler(empiler(p, 3), 3), 3)); p = empiler(p, 1); p = empiler(p, 3); p = empiler(p, 7); p = empiler(p, 3); printf("%d %d\\n", compter(p, 9), compter(pile_vide(), 3));
+  Pile c = creer_copie(p); show(c); printf("| "); show(p); printf("\\n%d %d %d %d %d\\n", est_palindrome("kayak"), est_palindrome("pile"), est_palindrome(""), est_palindrome("abba"), est_palindrome("ab")); return 0; }''', pre=PILE % 'est_vide')
+sd('sd-m-pile-expression', '1 1 0 0 0 1\n21 7 -4\n', '''int main(void) { printf("%d %d %d %d %d %d\\n", parenthesage("(1+2)*(3-4)"), parenthesage("((a))"), parenthesage(")("), parenthesage("(("), parenthesage("(1))"), parenthesage(""));
+  printf("%d %d %d\\n", evaluer("82-35*+"), evaluer("7"), evaluer("15-")); return 0; }''', pre=T_PILE.replace('typedef int Element;\n', '') + PILE % 'est_vide')
+sd('sd-m-file-circulaire', '2 2 0 0\n6.25 0.00\n1\n', '''int main(void) { File f = file_vide(), v = f; int i; f = enfiler(f, 7); f = enfiler(f, 7); f = enfiler(f, 7); f = defiler(f); f = defiler(f); f = defiler(f); /* 7s stay in unused cells */
+  f = enfiler(f, 4); f = enfiler(f, 8); f = enfiler(f, 4); f = enfiler(f, 9); i = f.queue < f.tete;
+  printf("%d %d %d %d\\n", nombre_occurrences(f, 4), nombre_occurrences_v2(f, 4), nombre_occurrences(f, 7), nombre_occurrences(v, 4)); printf("%.2f %.2f\\n%d\\n", moyenne(f), moyenne(v), i); return 0; }'''.replace('/* 7s stay in unused cells */', ''),
+   pre='#undef MAX_FILE\n#define MAX_FILE 6\n' + FILE % 'est_vide')
+sd('sd-m-file-pile', '3 2 1 \n1 0 0 0 1\n', '''int main(void) { File f = file_vide(), r; Pile p = pile_vide(), q; for (int i = 1; i < 4; i++) f = enfiler(f, i); for (int i = 3; i; i--) p = empiler(p, i);
+  for (r = inverser_file(f); !file_est_vide(r); r = defiler(r)) printf("%d ", tete(r));
+  puts(""); q = empiler(pile_vide(), 3);
+  printf("%d %d %d %d %d\\n", memes_elements(p, f), memes_elements(p, inverser_file(f)), memes_elements(p, defiler(f)), memes_elements(q, f), memes_elements(pile_vide(), file_vide())); return 0; }''',
+   pre=T_PILE.replace('typedef int Element;\n', '') + PILE % 'pile_est_vide' + T_FILE + FILE % 'file_est_vide')
+sd('sd-m-file-chainee', '1 2 3 \n2 3 \n1 1\n9 \n', '''static void show(File f) { for (Cellule *c = f.tete; c; c = c->suivant) printf("%d ", c->valeur); puts(""); }
+int main(void) { File f = file_vide(); f = enfiler(f, 1); f = enfiler(f, 2); f = enfiler(f, 3); show(f); f = defiler(f); show(f); f = defiler(f); f = defiler(f); printf("%d %d\\n", f.tete == NULL, f.queue == NULL); f = enfiler(f, 9); show(f); return 0; }''')
+sd('sd-m-arbre-fonctions', '-1 0 2\n1 1 0 0\n0 1 3\n', NOEUD + '''int main(void) { Arbre_Binaire a = N(8, N(3, N(1, NULL, NULL), N(6, NULL, NULL)), N(10, NULL, N(2, NULL, NULL))), f = N(1, NULL, NULL);
+  printf("%d %d %d\\n%d %d %d %d\\n", hauteur(NULL), hauteur(f), hauteur(a), chercher(a, 2), chercher(a, 8), chercher(a, 7), chercher(NULL, 1)); printf("%d %d %d\\n", nb_feuilles(NULL), nb_feuilles(f), nb_feuilles(a)); return 0; }''')
+sd('sd-m-parcours', 'D B E G A C F ', NOEUD + '''int main(void) { parcours_infixe(N('A', N('B', N('D', NULL, NULL), N('E', NULL, N('G', NULL, NULL))), N('C', NULL, N('F', NULL, NULL)))); return 0; }''', pre='typedef char Element;\n' + T_ARBRE)
+sd('sd-m-abr-code', '20 30 35 40 45 50 60 65 70 80 \n1 1 0 0 80\n', '''static void inf(Arbre_Binaire a) { if (a) { inf(a->fg); printf("%d ", a->valeur); inf(a->fd); } }
+int main(void) { int v[] = {50, 30, 70, 20, 40, 60, 80, 35, 45, 65, 40}; Arbre_Binaire a = NULL; for (int i = 0; i < 11; i++) a = ajouter(a, v[i]); inf(a);
+  printf("\\n%d %d %d %d %d\\n", chercher_iterative(a, 65), chercher_iterative(a, 50), chercher_iterative(a, 66), chercher_iterative(NULL, 1), maximum(a)); return 0; }''', pre=T_ARBRE)
+sd('sd-m-tas', '52 40 47 18 25 30 33 \n9 5 1 \n', '''static void show(Tas t) { for (int i = 0; i < t.taille; i++) printf("%d ", t.tableau[i]); puts(""); }
+int main(void) { Tas t = {6, {52, 40, 33, 18, 25, 30}}, v; v.taille = 0; show(ajouter(t, 47)); v = ajouter(v, 1); v = ajouter(v, 5); v = ajouter(v, 9); printf("%d ", v.tableau[0]); printf("%d %d \\n", v.tableau[2], v.tableau[1]); return 0; }''')
+
+
+# hand traces, recomputed here and looked up in the text of the answer
+def clean(mid):
+    return re.sub(r'\*\*', '', M[mid]['answer'])
+
+
+def rows(mid, wanted):
+    text = clean(mid)
+    jobs.append(lambda: (mid + ' (trace)', [w for w in wanted if w not in text], []))
+
+
+def entasser(t, n, i):
+    while 2 * i + 1 < n:
+        k = max((j for j in (2 * i + 1, 2 * i + 2) if j < n), key=lambda j: t[j])
+        if t[k] <= t[i]:
+            return
+        t[i], t[k] = t[k], t[i]
+        i = k
+
+
+J = lambda t, s=', ': s.join(map(str, t))
+t = [18, 42, 27, 60, 35]
+want = [J(t)]
+for i in range(len(t) // 2 - 1, -1, -1):
+    entasser(t, len(t), i)
+    want.append(J(t))
+for n in range(len(t) - 1, 0, -1):
+    t[0], t[n] = t[n], t[0]
+    entasser(t, n, 0)
+    want.append(J(t[:n]) + ' \\| ' + J(t[n:]))
+rows('sd-m-tri-tas', want + [J(t)])
+t = [30, 40, 33, 18, 25]
+entasser(t, 5, 0)
+rows('sd-m-tas', [J(t)])
+
+
+def ins(a, v):  # [value, left, right]
+    if a is None:
+        return [v, None, None]
+    a[1 if v < a[0] else 2] = ins(a[1 if v < a[0] else 2], v)
+    return a
+
+
+def rem(a, v):
+    if v != a[0]:
+        k = 1 if v < a[0] else 2
+        a[k] = rem(a[k], v)
+        return a
+    if a[2] is None or a[1] is None:
+        return a[1] or a[2]
+    p = a[1]
+    while p[2]:
+        p = p[2]
+    a[1] = rem(a[1], p[0])
+    a[0] = p[0]
+    return a
+
+
+H_ = lambda a: -1 if a is None else 1 + max(H_(a[1]), H_(a[2]))
+inf = lambda a: [] if a is None else inf(a[1]) + [a[0]] + inf(a[2])
+levels = lambda q: [] if not q else [a[0] for a in q] + levels([c for a in q for c in a[1:] if c])
+drawn = lambda b: [int(x) for x in re.findall(r'\d+', b)]
+
+
+def rot(a, k):  # child k goes up
+    c = a[k]
+    a[k], c[3 - k] = c[3 - k], a
+    return c
+
+
+def avl(a, v):
+    if a is None:
+        return [v, None, None]
+    k = 1 if v < a[0] else 2
+    a[k] = avl(a[k], v)
+    if abs(H_(a[1]) - H_(a[2])) > 1:
+        if (v < a[k][0]) != (k == 1):
+            a[k] = rot(a[k], 3 - k)
+        a = rot(a, k)
+    return a
+
+
+a = None
+for v in (50, 30, 70, 20, 40, 60, 80, 35, 45, 65):
+    a = ins(a, v)
+d = [levels([a])]
+rows('sd-m-abr-trace', [J(inf(a), ' ')])
+for v in (20, 60, 50):
+    a = rem(a, v)
+d.append(levels([a]))
+rows('sd-m-abr-trace', [J(inf(a), ' '), 'droite 45'])
+jobs.append(lambda: ('sd-m-abr-trace (dessins)', [drawn(b) for b in blocks('sd-m-abr-trace')], d))
+a, e = None, []
+for v in (40, 20, 10, 50, 60, 30):
+    a = avl(a, v)
+    if v in (10, 60, 30):
+        e.append(levels([a]))
+jobs.append(lambda: ('sd-m-avl (dessins)', [drawn(b) for b in blocks('sd-m-avl')], e))
+g = ['A', ['B', ['D', None, None], ['E', None, ['G', None, None]]], ['C', None, ['F', None, None]]]
+pre_ = lambda a: [] if a is None else [a[0]] + pre_(a[1]) + pre_(a[2])
+post = lambda a: [] if a is None else post(a[1]) + post(a[2]) + [a[0]]
+rows('sd-m-parcours', ['Préfixe | ' + J(pre_(g), ' '), 'Infixe | ' + J(inf(g), ' '), 'Postfixe | ' + J(post(g), ' '), 'Largeur | ' + J(levels([g]), ' '), f'Hauteur : {H_(g)}', f'Taille : {len(inf(g))}'])
+E_ = [(0, 1), (1, 2), (2, 0), (2, 3)]
+rows('sd-m-graphe', ['| %d | %s |' % (i, ' | '.join('1' if (i, j) in E_ else '0' for j in range(4))) for i in range(4)]
+     + ['Sortant | ' + ' | '.join(str(sum(x == i for x, _ in E_)) for i in range(4)), 'Entrant | ' + ' | '.join(str(sum(y == i for _, y in E_)) for i in range(4))])
 
 fails = 0
 with ThreadPoolExecutor(4) as pool:

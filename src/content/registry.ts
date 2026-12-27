@@ -21,6 +21,7 @@ import { methods as algebreMethods, methodsIntro as algebreMethodsIntro } from '
 import { methods as probaMethods, methodsIntro as probaMethodsIntro } from './proba/methods'
 import { methods as roMethods, methodsIntro as roMethodsIntro } from './ro/methods'
 import { methods as web2Methods, methodsIntro as web2MethodsIntro } from './web2/methods'
+import { methods as sdcMethods, methodsIntro as sdcMethodsIntro } from './sdc/methods'
 import { methods as progcMethods, methodsIntro as progcMethodsIntro } from './progc/methods'
 import { lessons as analyseDlLessons } from './analyse/lessons'
 import { lessonsCours as analyseCoursLessons } from './analyse/lessons-cours'
@@ -128,6 +129,9 @@ export const modules: ModuleDef[] = [
     color: '#06b6d4',
     outOfScope: ['Code des graphes (retiré par le prof)'],
     lessons: sdcLessons,
+    methods: sdcMethods,
+    methodsIntro: sdcMethodsIntro,
+    formulasLabel: 'À connaître par cœur',
     cheatsheet: sdcSheet,
     questions: [...sdcQuestions, ...paperQuestions(sdcPapers)],
     papers: sdcPapers,

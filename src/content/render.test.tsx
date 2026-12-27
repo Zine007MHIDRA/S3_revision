@@ -69,7 +69,7 @@ describe('methods', () => {
   const PARTS = ['spot', 'formulas', 'steps', 'statement', 'answer', 'traps'] as const
 
   it('covers the written-maths and the code modules', () => {
-    expect(withMethods.map((m) => m.id).sort()).toEqual(['algebre', 'analyse', 'proba', 'progc', 'ro', 'web2'])
+    expect(withMethods.map((m) => m.id).sort()).toEqual(['algebre', 'analyse', 'proba', 'progc', 'ro', 'sdc', 'web2'])
   })
   it('has unique ids', () => {
     const ids = withMethods.flatMap((m) => m.methods!.map((x) => x.id))
